@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import { ReactLenis } from 'lenis/react'
 import { routes } from './routes'
 import Layout from './components/Layout'
+import ScrollToTop from './components/ScrollToTop'
 import { reportRenderStatus } from './components/kit/renderStatus'
 
 const pages = import.meta.glob('./pages/*.tsx')
@@ -180,6 +181,7 @@ function App() {
   useRenderProbe()
   return (
     <ReactLenis root options={{ naiveDimensions: true }}>
+      <ScrollToTop />
       <RenderErrorBoundary>
         <Suspense
           fallback={

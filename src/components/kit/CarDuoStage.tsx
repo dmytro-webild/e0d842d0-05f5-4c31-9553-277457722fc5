@@ -70,35 +70,26 @@ const POSES: Record<string, Pose> = {
   closing: { pos: [-5.0, 0.65, 4.4], tgt: [-0.4, 0.7, 0], fov: 30 },
 };
 
+const FINISH_PRESETS: { name: string; paint: CarPaint }[] = [
+  { name: "Gloss", paint: { color: "#0c0c0c", metalness: 0, roughness: 0.04, clearcoat: 1.0, clearcoatRoughness: 0.02, envMapIntensity: 2.0 } },
+  { name: "Satin", paint: { color: "#0c0c0c", metalness: 0, roughness: 0.42, clearcoat: 0.2, clearcoatRoughness: 0.5, envMapIntensity: 1.0 } },
+  { name: "Matte", paint: { color: "#0c0c0c", metalness: 0, roughness: 0.95, clearcoat: 0.0, clearcoatRoughness: 1.0, envMapIntensity: 0.35 } },
+];
+
 const DEFAULT_CARS: CarSpec[] = [
   {
-    name: "Gloss",
+    name: "XO PPF",
     code: "XO",
     src: "https://storage.googleapis.com/webild/default/templates/sports-car-brand/918.glb",
     length: 4.535,
     paintMaterial: "body_main",
     wheels: "wheel_rim|tire_main|discs_Discs",
     tail: "^red_light_main$",
-    paint: { color: "rgb(200, 205, 210)", metalness: 0.85, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.8 },
+    paint: FINISH_PRESETS[0].paint,
     topSpeed: 330,
     downforce: 170,
     engine: [-1.7, 0.8, 0],
     cockpit: [0.1, 1.0, 0.2],
-  },
-  {
-    name: "Matte",
-    code: "XO",
-    src: "https://storage.googleapis.com/webild/default/templates/sports-car-brand/918.glb",
-    length: 4.643,
-    turn: Math.PI / 2,
-    paintMaterial: "Body_Paint_-_GT_Silver_Metalic",
-    wheels: "DEF-?Wheel(?!Brake)",
-    paint: { color: "rgb(200, 205, 210)", metalness: 0.15, roughness: 0.85, clearcoat: 0, clearcoatRoughness: 1.0, envMapIntensity: 0.2 },
-    accent: "rgb(225, 29, 42)",
-    topSpeed: 345,
-    downforce: 240,
-    engine: [-0.7, 0.9, 0],
-    cockpit: [0.3, 0.95, 0.2],
   },
 ];
 
@@ -534,7 +525,19 @@ export default function CarDuoStage({ cars = DEFAULT_CARS, label = "Choose a car
       box = new THREE.Box3().setFromObject(model);
       const ctr = box.getCenter(new THREE.Vector3());
       model.position.set(-ctr.x, -box.min.y, -ctr.z);
-      const paint = new THREE.MeshPhysicalMaterial({ color: new THREE.Color().setStyle(spec.paint.color), metalness: spec.paint.metalness, roughness: spec.paint.roughness, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 0 });
+      const paint = new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color("#0c0c0c"),
+        metalness: 0,
+        roughness: spec.paint.roughness,
+        clearcoat: spec.paint.clearcoat ?? 1,
+        clearcoatRoughness: spec.paint.clearcoatRoughness ?? 0.02,
+        envMapIntensity: spec.paint.envMapIntensity ?? 2,
+      });
+      paint.metalnessMap = null;
+      paint.roughnessMap = null;
+      paint.clearcoatMap = null;
+      paint.clearcoatRoughnessMap = null;
+
       const u = addCarbon(paint);
       u.carbon.value = spec.paint.carbon ? 1 : 0;
       u.bandMax.value = spec.length / 2 + 0.12;
@@ -548,8 +551,9 @@ export default function CarDuoStage({ cars = DEFAULT_CARS, label = "Choose a car
         if (!mesh.isMesh) return;
         mesh.castShadow = true;
         const mat = mesh.material as THREE.MeshStandardMaterial;
-        if (mat?.name === spec.paintMaterial) mesh.material = paint;
-        else if (tailTest && tailTest.test(mat?.name ?? "") && mat.emissive) {
+        if (mat && (mat.name === spec.paintMaterial || /body|paint|GT_Silver|main/i.test(mat.name))) {
+          mesh.material = paint;
+        } else if (tailTest && tailTest.test(mat?.name ?? "") && mat.emissive) {
           const lamp = mat.clone();
           lamp.color.copy(TAIL_DARK);
           lamp.map = null;
@@ -594,7 +598,7 @@ export default function CarDuoStage({ cars = DEFAULT_CARS, label = "Choose a car
     };
 
     const loaded: Car[] = [];
-    let sel = 0;
+    const sel = 0;
     let busyUntil = 0;
     const busy = (s: number) => {
       busyUntil = Math.max(busyUntil, performance.now() + s * 1000);
@@ -606,55 +610,45 @@ export default function CarDuoStage({ cars = DEFAULT_CARS, label = "Choose a car
       else main.style.removeProperty("--accent");
     };
 
-    const pick = (i: number) => {
-      if (i === sel || carDuo.get().swapping || loaded.length < 2 || !loaded[i]) return;
-      carDuo.set({ swapping: true });
-      const out = loaded[sel];
-      const inn = loaded[i];
-      busy(2.6 * d + 0.4);
-      const copy = () => {
-        carDuo.set({ car: i });
-        setAccent(i);
-        main.removeAttribute("data-car-fade");
-      };
-      if (reduce) copy();
-      else {
-        main.setAttribute("data-car-fade", "");
-        later(gsap.delayedCall(0.35, copy));
-      }
-      later(gsap.to(out.holder.position, { x: 14, duration: 1.1 * d, ease: "power2.in", onComplete: () => {
-        out.holder.visible = false;
-        out.holder.position.x = 0;
-        out.lastX = 0;
-      } }));
-      later(gsap.delayedCall(0.75 * d, () => {
-        sel = i;
-        inn.holder.visible = true;
-        inn.holder.position.x = -16;
-        inn.lastX = -16;
-        showLines(inn.holder);
-        later(gsap.to(inn.holder.position, { x: 0, duration: 1.6 * d, ease: "power3.out", onComplete: () => carDuo.set({ swapping: false }) }));
-      }));
-    };
-    const paint = (p: CarPaint) => {
-      const l = loaded[sel];
+    const applyFinish = (i: number, pOverride?: CarPaint) => {
+      const targetPreset = FINISH_PRESETS[i] ?? FINISH_PRESETS[0];
+      const p = pOverride ?? targetPreset.paint;
+      const l = loaded[0];
       if (!l) return;
-      const c = new THREE.Color().setStyle(p.color);
-      busy(1);
-      later(gsap.to(l.paint.color, { r: c.r, g: c.g, b: c.b, duration: 0.7 * d }));
+
+      carDuo.set({ car: i });
+
+      l.paint.color.set("#0c0c0c");
+      l.paint.metalnessMap = null;
+      l.paint.roughnessMap = null;
+      l.paint.clearcoatMap = null;
+      l.paint.clearcoatRoughnessMap = null;
+
+      busy(0.6 * d + 0.1);
       later(
         gsap.to(l.paint, {
           metalness: p.metalness,
           roughness: p.roughness,
-          clearcoat: p.clearcoat ?? (p.roughness < 0.2 ? 1 : p.roughness < 0.6 ? 0.25 : 0),
-          clearcoatRoughness: p.clearcoatRoughness ?? (p.roughness < 0.2 ? 0.03 : p.roughness < 0.6 ? 0.5 : 1.0),
-          duration: 0.7 * d,
+          clearcoat: p.clearcoat ?? 0,
+          clearcoatRoughness: p.clearcoatRoughness ?? 0,
+          envMapIntensity: p.envMapIntensity ?? 1,
+          duration: 0.6 * d,
+          ease: "power2.out",
+          onUpdate: () => {
+            l.paint.needsUpdate = true;
+          },
         })
       );
-      later(gsap.to(l.u.carbon, { value: p.carbon ? 1 : 0, duration: 0.9 * d }));
+    };
+
+    const pick = (i: number) => {
+      applyFinish(i);
+    };
+    const paint = (p: CarPaint) => {
+      applyFinish(carDuo.get().car, p);
     };
     carDuo.connect({ pick, paint });
-    carDuo.set({ car: 0, swapping: false, lit: false, failed: false, progress: 0, swatch: [] });
+    carDuo.set({ car: 0, swapping: false, lit: false, failed: false, progress: 0, swatch: [0] });
     setAccent(0);
 
     let anchors: Anchor[] = [];
@@ -766,22 +760,52 @@ export default function CarDuoStage({ cars = DEFAULT_CARS, label = "Choose a car
       const cam = new THREE.PerspectiveCamera(20, 2, 0.1, 60);
       cam.position.set(3.4, 0.95, 9.2);
       cam.lookAt(0, 0.6, 0);
-      const out = loaded.map((l) => {
-        const keep = { v: l.holder.visible, x: l.holder.position.x, r: l.holder.rotation.y, e: l.paint.envMapIntensity };
-        l.holder.visible = true;
-        l.holder.position.x = 0;
-        l.holder.rotation.y = 0;
-        l.paint.envMapIntensity = 1.2;
-        s.add(l.holder);
+
+      const l = loaded[0];
+      if (!l) {
+        releaseRenderer(r);
+        return [];
+      }
+
+      const keep = {
+        v: l.holder.visible,
+        x: l.holder.position.x,
+        r: l.holder.rotation.y,
+        color: l.paint.color.getHex(),
+        metalness: l.paint.metalness,
+        roughness: l.paint.roughness,
+        clearcoat: l.paint.clearcoat,
+        clearcoatRoughness: l.paint.clearcoatRoughness,
+        envMapIntensity: l.paint.envMapIntensity,
+      };
+
+      l.holder.visible = true;
+      l.holder.position.x = 0;
+      l.holder.rotation.y = 0;
+      l.paint.color.set("#0c0c0c");
+      s.add(l.holder);
+
+      const out = FINISH_PRESETS.map((preset) => {
+        l.paint.metalness = preset.paint.metalness;
+        l.paint.roughness = preset.paint.roughness;
+        l.paint.clearcoat = preset.paint.clearcoat ?? 0;
+        l.paint.clearcoatRoughness = preset.paint.clearcoatRoughness ?? 0;
+        l.paint.envMapIntensity = preset.paint.envMapIntensity ?? 1;
         r.render(s, cam);
-        const url = r.domElement.toDataURL("image/png");
-        scene.add(l.holder);
-        l.holder.visible = keep.v;
-        l.holder.position.x = keep.x;
-        l.holder.rotation.y = keep.r;
-        l.paint.envMapIntensity = keep.e;
-        return url;
+        return r.domElement.toDataURL("image/png");
       });
+
+      scene.add(l.holder);
+      l.holder.visible = keep.v;
+      l.holder.position.x = keep.x;
+      l.holder.rotation.y = keep.r;
+      l.paint.color.setHex(keep.color);
+      l.paint.metalness = keep.metalness;
+      l.paint.roughness = keep.roughness;
+      l.paint.clearcoat = keep.clearcoat;
+      l.paint.clearcoatRoughness = keep.clearcoatRoughness;
+      l.paint.envMapIntensity = keep.envMapIntensity;
+
       thumbEnv.dispose();
       releaseRenderer(r);
       return out;
@@ -1113,9 +1137,9 @@ export default function CarDuoStage({ cars = DEFAULT_CARS, label = "Choose a car
         aria-label={label}
         className={`fixed bottom-[0.875rem] left-1/2 z-[45] flex -translate-x-1/2 gap-[4px] rounded-full border border-border bg-card/62 p-[5px] shadow-[0_10px_30px_rgb(0_0_0/0.08)] backdrop-blur-[16px] transition-opacity duration-[1200ms] lg:bottom-[1.375rem] ${switchShown ? "opacity-100" : "pointer-events-none opacity-0"}`}
       >
-        {cars.map((spec, i) => (
+        {FINISH_PRESETS.map((preset, i) => (
           <button
-            key={spec.code + i}
+            key={preset.name}
             type="button"
             aria-pressed={car === i}
             disabled={swapping}
@@ -1127,7 +1151,7 @@ export default function CarDuoStage({ cars = DEFAULT_CARS, label = "Choose a car
             ) : (
               <div className="h-[28px] w-[54px] shrink-0 rounded-full bg-white/92 lg:h-[38px] lg:w-[76px]" />
             )}
-            <p className="leading-[normal]">{spec.name}</p>
+            <p className="leading-[normal]">{preset.name}</p>
           </button>
         ))}
       </div>

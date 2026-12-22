@@ -97,7 +97,7 @@ export default function GlobalNetworkHero() {
             <div className="flex flex-col gap-3">
               <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#E11D2A] font-semibold">
                 <span className="size-2 rounded-full bg-[#E11D2A]" />
-                Become an <span className="text-[#0c0c0c]">X</span><span className="text-[#E11D2A]">O</span> Dealer
+                Become an <span className="tracking-normal font-bold"><span className="text-[#0c0c0c]">X</span><span className="text-[#E11D2A]">O</span></span> Dealer
               </div>
               <h3 className="text-2xl md:text-3xl font-heading text-[#0c0c0c]">Get in touch</h3>
               <p className="text-[#0c0c0c] text-sm md:text-base leading-relaxed">
@@ -114,14 +114,14 @@ export default function GlobalNetworkHero() {
                   name="name"
                   required
                   placeholder="Your Name"
-                  className="w-full h-11 px-4 rounded-full bg-background border border-border text-[#0c0c0c] placeholder:text-[#0c0c0c]/60 text-sm focus:outline-none focus:border-[#E11D2A] transition-colors"
+                  className="w-full h-11 px-4 rounded-full bg-background border border-border text-[#0c0c0c] placeholder:text-[#0c0c0c] placeholder:opacity-100 text-sm focus:outline-none focus:border-[#E11D2A] transition-colors"
                 />
                 <input
                   type="email"
                   name="email"
                   required
                   placeholder="Your Email Address"
-                  className="w-full h-11 px-4 rounded-full bg-background border border-border text-[#0c0c0c] placeholder:text-[#0c0c0c]/60 text-sm focus:outline-none focus:border-[#E11D2A] transition-colors"
+                  className="w-full h-11 px-4 rounded-full bg-background border border-border text-[#0c0c0c] placeholder:text-[#0c0c0c] placeholder:opacity-100 text-sm focus:outline-none focus:border-[#E11D2A] transition-colors"
                 />
               </div>
 
@@ -131,7 +131,7 @@ export default function GlobalNetworkHero() {
                   name="location"
                   required
                   placeholder="City / Country"
-                  className="w-full h-11 px-4 rounded-full bg-background border border-border text-[#0c0c0c] placeholder:text-[#0c0c0c]/60 text-sm focus:outline-none focus:border-[#E11D2A] transition-colors"
+                  className="w-full h-11 px-4 rounded-full bg-background border border-border text-[#0c0c0c] placeholder:text-[#0c0c0c] placeholder:opacity-100 text-sm focus:outline-none focus:border-[#E11D2A] transition-colors"
                 />
                 <select
                   name="type"
@@ -152,7 +152,7 @@ export default function GlobalNetworkHero() {
                 required
                 rows={4}
                 placeholder="Tell us about your business and location..."
-                className="w-full p-4 rounded-2xl bg-background border border-border text-[#0c0c0c] placeholder:text-[#0c0c0c]/60 text-sm focus:outline-none focus:border-[#E11D2A] transition-colors resize-none"
+                className="w-full p-4 rounded-2xl bg-background border border-border text-[#0c0c0c] placeholder:text-[#0c0c0c] placeholder:opacity-100 text-sm focus:outline-none focus:border-[#E11D2A] transition-colors resize-none"
               />
 
               <div className="flex flex-col md:flex-row items-center justify-between gap-4 mt-2">
