@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-// @ts-expect-error module missing
 import Matter from "matter-js";
 import FitText from "@/components/library/osmo/utilities/FitText";
 
