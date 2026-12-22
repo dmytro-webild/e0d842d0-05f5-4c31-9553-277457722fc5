@@ -19,7 +19,7 @@ export default function HomePage() {
           {
             name: "Gloss",
             code: "XO",
-            src: "https://storage.googleapis.com/webild/default/templates/sports-car-brand/911.glb",
+            src: "https://img.b2bpic.net/free-photo/auto-service-salon-doign-car-wrapping_23-2149593822.jpg",
             length: 4.535,
             paintMaterial: "body_main",
             wheels: "wheel_rim|tire_main|discs_Discs",
@@ -45,7 +45,7 @@ export default function HomePage() {
           {
             name: "Matte",
             code: "XO",
-            src: "https://storage.googleapis.com/webild/default/templates/sports-car-brand/911.glb",
+            src: "https://img.b2bpic.net/free-photo/auto-service-salon-doign-car-wrapping_23-2149593822.jpg",
             length: 4.535,
             paintMaterial: "body_main",
             wheels: "wheel_rim|tire_main|discs_Discs",
