@@ -35,7 +35,7 @@ export default function FeaturesTwinCompare({
     { label: "Core Structure", values: ["7-Layer TPU Stack", "7-Layer TPU Stack"] },
     { label: "Top Coat", values: ["Nano Ceramic Self-Healing", "Nano Ceramic Self-Healing"] },
     { label: "Finishes Available", values: ["Gloss / Satin Matte / Matte", "Gloss / Satin Matte / Matte"] },
-    { label: "Adhesive", values: ["German Ultra-Clear", "German Ultra-Clear"] },
+    { label: "Adhesive", values: ["German Adhesive", "German Adhesive"] },
     { label: "Warranty", values: ["Up to 15 Years", "Up to 15 Years"] },
   ],
   buttonText = "Find a dealer",

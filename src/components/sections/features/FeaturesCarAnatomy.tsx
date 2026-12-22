@@ -27,13 +27,13 @@ const DEFAULT_PARTS: Part[] = [
     title: "TPU & PCDL",
     titleEnd: "Core Base Layers",
     label: "Layers 04–05",
-    description: "4. TPU Base Layer: flexible, strong, absorbs surface impacts. 5. PCDL Base Layer: reinforces the film's structure for maximum durability.",
+    description: "4. TPU Base Layer: flexible, strong, absorbs surface impacts. 5. PCDL Base Layer: reinforces the film's structure.",
   },
   {
     title: "German Adhesive &",
     titleEnd: "Release Film",
     label: "Layers 06–07",
-    description: "6. German Adhesive: even, stable adhesion without damaging factory paint. 7. Release Film: protects the adhesive, removed cleanly at installation.",
+    description: "6. German Adhesive: even, stable adhesion. 7. Release Film: protects the adhesive, removed at install.",
   },
 ];
 

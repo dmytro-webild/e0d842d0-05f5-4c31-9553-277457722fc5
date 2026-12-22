@@ -99,11 +99,11 @@ export default function ProcessAeroPressure({
             </div>
             <div className="mt-[1.25rem] flex gap-[1.875rem]">
               <div className="text-[length:var(--text-body)]">
-                <p data-car-readout="speed" className="text-[length:1.875rem] font-light leading-[normal] tracking-[-0.04em] text-[#E11D2A] tabular-nums [font-family:var(--font-heading)]">0</p>
+                <p className="text-[length:1.875rem] font-light leading-[normal] tracking-[-0.04em] text-[#E11D2A] tabular-nums [font-family:var(--font-heading)]">7</p>
                 <p className="inline text-[length:0.6875rem] text-[#0c0c0c] font-medium">{speedLabel}</p>
               </div>
               <div className="text-[length:var(--text-body)]">
-                <p data-car-readout="downforce" className="text-[length:1.875rem] font-light leading-[normal] tracking-[-0.04em] text-[#E11D2A] tabular-nums [font-family:var(--font-heading)]">0</p>
+                <p className="text-[length:1.875rem] font-light leading-[normal] tracking-[-0.04em] text-[#E11D2A] tabular-nums [font-family:var(--font-heading)]">Up to 15</p>
                 <p className="inline text-[length:0.6875rem] text-[#0c0c0c] font-medium">{forceLabel}</p>
               </div>
             </div>
