@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import type { Map as MapLibreMap, StyleSpecification } from "maplibre-gl";
+interface MapLibreMap {
+  remove(): void;
+  getContainer(): HTMLElement;
+  jumpTo(target: Record<string, unknown>): void;
+  flyTo(options: Record<string, unknown>): void;
+  once(event: string, listener: () => void): void;
+}
+type StyleSpecification = Record<string, unknown>;
 import landUrl from "./geo/land.json?url";
 import bordersUrl from "./geo/borders.json?url";
 import { canUseWebGL } from "@/components/kit/webgl";
@@ -75,6 +82,7 @@ const GlobeLocation = ({ locations, zoom = 2.5, linkLabel = "Get directions", ar
 
     const init = async () => {
       const [lib, worker] = await Promise.all([
+        // @ts-expect-error optional module import
         import("maplibre-gl"),
         import("maplibre-gl/dist/maplibre-gl-worker.mjs?url"),
         import("maplibre-gl/dist/maplibre-gl.css"),

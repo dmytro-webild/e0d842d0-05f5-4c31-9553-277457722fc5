@@ -2,26 +2,91 @@
 
 import { useReducedMotion } from "motion/react";
 import { useCarDuo } from "@/components/kit/carDuo";
+import { Link, useLocation } from "react-router-dom";
+
+export type NavItem = {
+  label: string;
+  href: string;
+};
 
 type NavbarStudioWordmarkProps = {
   brand?: string;
   brandMark?: string;
   brandEnd?: string;
   href?: string;
+  navItems?: NavItem[];
+  alwaysVisible?: boolean;
 };
 
-const NavbarStudioWordmark = ({ brand = "TWO", brandMark = "/", brandEnd = "300", href = "#" }: NavbarStudioWordmarkProps) => {
+const DEFAULT_NAV_ITEMS: NavItem[] = [
+  { label: "Models", href: "/#features" },
+  { label: "Performance", href: "/#metrics" },
+  { label: "Global Network", href: "/network" },
+];
+
+const NavbarStudioWordmark = ({
+  brand = "TWO",
+  brandMark = "/",
+  brandEnd = "300",
+  href = "/#hero",
+  navItems = DEFAULT_NAV_ITEMS,
+  alwaysVisible,
+}: NavbarStudioWordmarkProps) => {
   const reduce = useReducedMotion();
   const { lit } = useCarDuo();
+  const location = useLocation();
+
+  const isHome = location.pathname === "/";
+  const visible = lit || reduce || alwaysVisible || !isHome;
 
   return (
-    <nav aria-label="Main" className={`fixed inset-x-0 top-0 z-50 transition-opacity duration-[1200ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] ${lit || reduce ? "opacity-100" : "opacity-0"}`}>
-      <div className="flex items-center justify-between px-[var(--gutter)] py-[1.5rem]">
-        <a href={href} className="block text-[length:var(--text-wordmark)] font-normal leading-[normal] tracking-[-0.01em] text-foreground [font-family:var(--font-heading)] [font-stretch:125%]">
+    <nav
+      aria-label="Main"
+      className={`fixed inset-x-0 top-0 z-50 transition-opacity duration-[1200ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] bg-background/80 backdrop-blur-md border-b border-border/40 ${
+        visible ? "opacity-100" : "opacity-0 pointer-events-none"
+      }`}
+    >
+      <div className="flex items-center justify-between px-[var(--gutter)] py-[1.25rem]">
+        <a
+          href={href}
+          className="block text-[length:var(--text-wordmark)] font-normal leading-[normal] tracking-[-0.01em] text-foreground [font-family:var(--font-heading)] [font-stretch:125%]"
+        >
           <p className="inline">{brand}</p>
           <p className="inline text-[color:var(--muted-heading)]">{brandMark}</p>
           <p className="inline">{brandEnd}</p>
         </a>
+
+        {navItems && navItems.length > 0 && (
+          <div className="flex items-center gap-6 md:gap-8">
+            {navItems.map((item) => {
+              const isActive = location.pathname === item.href;
+              const isAnchor = item.href.startsWith("#") || item.href.startsWith("/#");
+
+              if (isAnchor) {
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className="text-xs md:text-sm font-mono uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                );
+              }
+              return (
+                <Link
+                  key={item.label}
+                  to={item.href}
+                  className={`text-xs md:text-sm font-mono uppercase tracking-widest transition-colors ${
+                    isActive ? "text-accent font-semibold" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+        )}
       </div>
     </nav>
   );
