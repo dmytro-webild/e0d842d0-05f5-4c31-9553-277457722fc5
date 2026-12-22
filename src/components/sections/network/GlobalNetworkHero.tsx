@@ -157,7 +157,7 @@ export default function GlobalNetworkHero() {
 
               <div className="flex flex-col md:flex-row items-center justify-between gap-4 mt-2">
                 <p className="text-xs font-mono text-[#0c0c0c]">
-                  Email us directly at: <a href="mailto:info@xocar.com" className="text-[#E11D2A] hover:underline font-semibold transition-colors">info@xocar.com</a>
+                  Email us directly at: <a href="mailto:info@infoxoppf.com" className="text-[#E11D2A] hover:underline font-semibold transition-colors">info@infoxoppf.com</a>
                 </p>
 
                 <button
@@ -179,7 +179,7 @@ export default function GlobalNetworkHero() {
               )}
               {form.failed && (
                 <p className="text-xs text-[#E11D2A] font-mono mt-1">
-                  Unable to send request. Please try again or email info@xocar.com directly.
+                  Unable to send request. Please try again or email info@infoxoppf.com directly.
                 </p>
               )}
             </form>
