@@ -19,7 +19,7 @@ export default function HomePage() {
           {
             name: "Gloss",
             code: "XO",
-            src: "https://img.b2bpic.net/free-photo/auto-service-salon-doign-car-wrapping_23-2149593822.jpg",
+            src: "https://storage.googleapis.com/webild/default/templates/sports-car-brand/918.glb",
             length: 4.535,
             paintMaterial: "body_main",
             wheels: "wheel_rim|tire_main|discs_Discs",
@@ -45,27 +45,27 @@ export default function HomePage() {
           {
             name: "Matte",
             code: "XO",
-            src: "https://img.b2bpic.net/free-photo/auto-service-salon-doign-car-wrapping_23-2149593822.jpg",
-            length: 4.535,
-            paintMaterial: "body_main",
-            wheels: "wheel_rim|tire_main|discs_Discs",
-            tail: "^red_light_main$",
+            src: "https://storage.googleapis.com/webild/default/templates/sports-car-brand/918.glb",
+            length: 4.643,
+            turn: Math.PI / 2,
+            paintMaterial: "Body_Paint_-_GT_Silver_Metalic",
+            wheels: "DEF-?Wheel(?!Brake)",
             paint: {
               color: "rgb(200, 205, 210)",
               metalness: 0.15,
               roughness: 0.85
             },
             accent: "rgb(225, 29, 42)",
-            topSpeed: 330,
-            downforce: 170,
+            topSpeed: 345,
+            downforce: 240,
             engine: [
-              -1.7,
-              0.8,
+              -0.7,
+              0.9,
               0
             ],
             cockpit: [
-              0.1,
-              1,
+              0.3,
+              0.95,
               0.2
             ]
           }

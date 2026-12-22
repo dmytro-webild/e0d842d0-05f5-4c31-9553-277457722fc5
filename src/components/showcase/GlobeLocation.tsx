@@ -1,14 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-interface MapLibreMap {
-  remove(): void;
-  getContainer(): HTMLElement;
-  jumpTo(target: Record<string, unknown>): void;
-  flyTo(options: Record<string, unknown>): void;
-  once(event: string, listener: () => void): void;
-}
-type StyleSpecification = Record<string, unknown>;
+import type { Map as MapLibreMap, StyleSpecification } from "maplibre-gl";
 import landUrl from "./geo/land.json?url";
 import bordersUrl from "./geo/borders.json?url";
 import { canUseWebGL } from "@/components/kit/webgl";
@@ -44,17 +37,18 @@ const resolveColor = (host: HTMLElement, value: string) => {
   return `rgb(${r}, ${g}, ${b})`;
 };
 
-const flatStyle = (host: HTMLElement): StyleSpecification => ({
-  version: 8,
-  projection: { type: "globe" },
-  sky: { "atmosphere-blend": 0 },
-  sources: { land: { type: "geojson", data: new URL(landUrl, window.location.href).href }, borders: { type: "geojson", data: new URL(bordersUrl, window.location.href).href } },
-  layers: [
-    { id: "water", type: "background", paint: { "background-color": resolveColor(host, "color-mix(in srgb, var(--background) 88%, var(--foreground))") } },
-    { id: "land", type: "fill", source: "land", paint: { "fill-color": resolveColor(host, "color-mix(in srgb, var(--background) 72%, var(--foreground))"), "fill-antialias": false } },
-    { id: "borders", type: "line", source: "borders", paint: { "line-color": resolveColor(host, "color-mix(in srgb, var(--background) 56%, var(--foreground))"), "line-width": 0.6 } },
-  ],
-});
+const flatStyle = (host: HTMLElement): StyleSpecification =>
+  ({
+    version: 8,
+    projection: { type: "globe" },
+    sky: { "atmosphere-blend": 0 },
+    sources: { land: { type: "geojson", data: new URL(landUrl, window.location.href).href }, borders: { type: "geojson", data: new URL(bordersUrl, window.location.href).href } },
+    layers: [
+      { id: "water", type: "background", paint: { "background-color": resolveColor(host, "color-mix(in srgb, var(--background) 88%, var(--foreground))") } },
+      { id: "land", type: "fill", source: "land", paint: { "fill-color": resolveColor(host, "color-mix(in srgb, var(--background) 72%, var(--foreground))"), "fill-antialias": false } },
+      { id: "borders", type: "line", source: "borders", paint: { "line-color": resolveColor(host, "color-mix(in srgb, var(--background) 56%, var(--foreground))"), "line-width": 0.6 } },
+    ],
+  }) as StyleSpecification;
 
 const GlobeLocation = ({ locations, zoom = 2.5, linkLabel = "Get directions", ariaLabel = "Our locations", className }: GlobeLocationProps) => {
   const uid = useId();
@@ -93,7 +87,6 @@ const GlobeLocation = ({ locations, zoom = 2.5, linkLabel = "Get directions", ar
       try {
         map = new lib.Map({
         container: mapEl,
-        // @ts-expect-error type incompatibility
         style: flatStyle(wrap),
         center: [lng + 60, Math.max(-20, Math.min(20, lat - 10))],
         zoom: 1.2,
@@ -116,7 +109,6 @@ const GlobeLocation = ({ locations, zoom = 2.5, linkLabel = "Get directions", ar
         el.className = "grid size-5 cursor-pointer place-items-center rounded-full bg-foreground/50 text-transparent outline-offset-[0.35rem] transition-[width,height,background-color,color] duration-300 data-[active=true]:size-9 data-[active=true]:bg-accent data-[active=true]:text-accent-foreground data-[active=true]:outline data-[active=true]:outline-1 data-[active=true]:outline-foreground/40";
         el.innerHTML = PIN_SVG;
         el.addEventListener("click", () => setActive(i));
-        // @ts-expect-error type incompatibility
         new lib.Marker({ element: el }).setLngLat([mLng, mLat]).addTo(map);
         return el;
       });
