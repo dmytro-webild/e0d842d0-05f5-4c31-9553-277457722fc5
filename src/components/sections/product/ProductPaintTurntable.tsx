@@ -18,9 +18,9 @@ type ProductPaintTurntableProps = {
 const EASE: [number, number, number, number] = [0.2, 0.7, 0.2, 1];
 
 const FINISH_ITEMS: Swatch[] = [
-  { name: "Gloss PPF — High clarity & shine", color: "#0c0c0c", metalness: 0, roughness: 0.04, clearcoat: 1.0, clearcoatRoughness: 0.02, envMapIntensity: 2.0 },
-  { name: "Satin Matte PPF — Silky touch finish", color: "#0c0c0c", metalness: 0, roughness: 0.42, clearcoat: 0.2, clearcoatRoughness: 0.5, envMapIntensity: 1.0 },
-  { name: "Matte PPF — Up to 90% matte protection", color: "#0c0c0c", metalness: 0, roughness: 0.95, clearcoat: 0.0, clearcoatRoughness: 1.0, envMapIntensity: 0.35 },
+  { name: "Gloss PPF: high clarity and shine, deepens the original color.", color: "#0c0c0c", metalness: 0, roughness: 0.04, clearcoat: 1.0, clearcoatRoughness: 0.02, envMapIntensity: 2.0 },
+  { name: "Satin Matte PPF: matte look with a silky touch.", color: "#0c0c0c", metalness: 0, roughness: 0.42, clearcoat: 0.2, clearcoatRoughness: 0.5, envMapIntensity: 1.0 },
+  { name: "Matte PPF: up to 90% matte, keeps the car's color.", color: "#0c0c0c", metalness: 0, roughness: 0.95, clearcoat: 0.0, clearcoatRoughness: 1.0, envMapIntensity: 0.35 },
 ];
 
 const SPHERE_BACKGROUNDS = [

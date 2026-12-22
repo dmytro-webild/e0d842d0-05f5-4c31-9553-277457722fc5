@@ -6,7 +6,7 @@ import { useCarDuo } from "@/components/kit/carDuo";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Figure = { label: string; suffix?: string; values: number[]; decimals?: number };
+type Figure = { label: string; suffix?: string; value?: string; values?: number[]; decimals?: number };
 
 type MetricsTwinCarFiguresProps = {
   label?: string;
@@ -45,11 +45,11 @@ function Count({ values, decimals, car, active }: { values: number[]; decimals?:
 export default function MetricsTwinCarFigures({
   label = "By the numbers",
   items = [
-    { label: "Warranty", suffix: "yrs warranty", values: [15, 15] },
-    { label: "Protection Stack", suffix: "layers", values: [7, 7] },
-    { label: "Material Grade", suffix: "% TPU", values: [100, 100] },
-    { label: "Thickness Options", suffix: "MIL", values: [7.5, 10], decimals: 1 },
-    { label: "Quality Standard", suffix: "ISO 9001", values: [2015, 2015] },
+    { label: "Warranty", suffix: "yrs warranty", value: "15" },
+    { label: "Protection Stack", suffix: "layers", value: "7" },
+    { label: "Material Grade", value: "TPU" },
+    { label: "Thickness Options", suffix: "MIL", value: "7.5 / 10" },
+    { label: "Quality Standard", suffix: "ISO", value: "9001:2015" },
   ],
   className,
 }: MetricsTwinCarFiguresProps) {
@@ -80,7 +80,11 @@ export default function MetricsTwinCarFigures({
             {items.map((item, i) => (
               <motion.div key={i} {...rise(0)} className="min-w-0 pr-[1.125rem] pt-[1.5rem] [&:nth-child(n+4)]:hidden lg:[&:nth-child(n+4)]:block">
                 <div className="flex items-start text-[length:var(--text-stat)] font-light leading-none tracking-[-0.045em] text-[#E11D2A] [font-family:var(--font-heading)]">
-                  <Count values={item.values} decimals={item.decimals} car={car} active={seen} />
+                  {item.value != null ? (
+                    <p className="tabular-nums">{item.value}</p>
+                  ) : (
+                    <Count values={item.values ?? [0]} decimals={item.decimals} car={car} active={seen} />
+                  )}
                   {item.suffix && <p className="ml-[0.5rem] whitespace-nowrap text-[length:var(--text-label)] font-medium tracking-normal text-[#E11D2A] [font-family:var(--font-body)] [font-stretch:100%] [font-weight:500]">{item.suffix}</p>}
                 </div>
                 <p className="mt-[0.75rem] text-[length:var(--text-label)] leading-[1.3] text-[#0c0c0c] font-medium">{item.label}</p>

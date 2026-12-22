@@ -128,28 +128,26 @@ export default function HomePage() {
             {
               label: "Warranty",
               suffix: "yrs warranty",
-              values: [15, 15]
+              value: "15"
             },
             {
               label: "Protection Stack",
               suffix: "layers",
-              values: [7, 7]
+              value: "7"
             },
             {
               label: "Material Grade",
-              suffix: "% TPU",
-              values: [100, 100]
+              value: "TPU"
             },
             {
               label: "Thickness Options",
               suffix: "MIL",
-              values: [7.5, 10],
-              decimals: 1
+              value: "7.5 / 10"
             },
             {
               label: "Quality Standard",
-              suffix: "ISO 9001",
-              values: [2015, 2015]
+              suffix: "ISO",
+              value: "9001:2015"
             }
           ]}
         />
@@ -208,13 +206,13 @@ export default function HomePage() {
                   title: "TPU & PCDL",
                   titleEnd: "Core Base Layers",
                   label: "Layers 04–05",
-                  description: "4. TPU Base Layer: flexible, strong, absorbs surface impacts. 5. PCDL Base Layer: reinforces the film's structure for maximum durability."
+                  description: "4. TPU Base Layer: flexible, strong, absorbs surface impacts. 5. PCDL Base Layer: reinforces the film's structure."
                 },
                 {
                   title: "German Adhesive &",
                   titleEnd: "Release Film",
                   label: "Layers 06–07",
-                  description: "6. German Adhesive: even, stable adhesion without damaging factory paint. 7. Release Film: protects the adhesive, removed cleanly at installation."
+                  description: "6. German Adhesive: even, stable adhesion. 7. Release Film: protects the adhesive, removed at install."
                 }
               ]
             },
@@ -230,13 +228,13 @@ export default function HomePage() {
                   title: "TPU & PCDL",
                   titleEnd: "Core Base Layers",
                   label: "Layers 04–05",
-                  description: "4. TPU Base Layer: flexible, strong, absorbs surface impacts. 5. PCDL Base Layer: reinforces the film's structure for maximum durability."
+                  description: "4. TPU Base Layer: flexible, strong, absorbs surface impacts. 5. PCDL Base Layer: reinforces the film's structure."
                 },
                 {
                   title: "German Adhesive &",
                   titleEnd: "Release Film",
                   label: "Layers 06–07",
-                  description: "6. German Adhesive: even, stable adhesion without damaging factory paint. 7. Release Film: protects the adhesive, removed cleanly at installation."
+                  description: "6. German Adhesive: even, stable adhesion. 7. Release Film: protects the adhesive, removed at install."
                 }
               ]
             }
@@ -252,16 +250,16 @@ export default function HomePage() {
           cars={[
             {
               items: [
-                { name: "Gloss PPF — High clarity & shine", color: "rgb(200, 205, 210)", metalness: 0.9, roughness: 0.08 },
-                { name: "Satin Matte PPF — Silky touch finish", color: "rgb(180, 185, 190)", metalness: 0.3, roughness: 0.55 },
-                { name: "Matte PPF — Up to 90% matte protection", color: "rgb(160, 165, 170)", metalness: 0.1, roughness: 0.88 }
+                { name: "Gloss PPF: high clarity and shine, deepens the original color.", color: "rgb(200, 205, 210)", metalness: 0.9, roughness: 0.08 },
+                { name: "Satin Matte PPF: matte look with a silky touch.", color: "rgb(180, 185, 190)", metalness: 0.3, roughness: 0.55 },
+                { name: "Matte PPF: up to 90% matte, keeps the car's color.", color: "rgb(160, 165, 170)", metalness: 0.1, roughness: 0.88 }
               ]
             },
             {
               items: [
-                { name: "Gloss PPF — High clarity & shine", color: "rgb(200, 205, 210)", metalness: 0.9, roughness: 0.08 },
-                { name: "Satin Matte PPF — Silky touch finish", color: "rgb(180, 185, 190)", metalness: 0.3, roughness: 0.55 },
-                { name: "Matte PPF — Up to 90% matte protection", color: "rgb(160, 165, 170)", metalness: 0.1, roughness: 0.88 }
+                { name: "Gloss PPF: high clarity and shine, deepens the original color.", color: "rgb(200, 205, 210)", metalness: 0.9, roughness: 0.08 },
+                { name: "Satin Matte PPF: matte look with a silky touch.", color: "rgb(180, 185, 190)", metalness: 0.3, roughness: 0.55 },
+                { name: "Matte PPF: up to 90% matte, keeps the car's color.", color: "rgb(160, 165, 170)", metalness: 0.1, roughness: 0.88 }
               ]
             }
           ]}
@@ -318,8 +316,8 @@ export default function HomePage() {
             {
               label: "Adhesive",
               values: [
-                "German Ultra-Clear",
-                "German Ultra-Clear"
+                "German Adhesive",
+                "German Adhesive"
               ]
             },
             {
