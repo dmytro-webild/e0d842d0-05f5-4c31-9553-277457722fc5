@@ -193,7 +193,7 @@ vec4 procStream(vec2 s) {
   float l1 = smoothstep(.06, .0, abs(d + .35 - .25 * tw)) * smoothstep(.45, .75, n21(vec2(v * 45. - uTime * 8., 3.)));
   float l2 = smoothstep(.05, .0, abs(d - .25 + .2 * tw)) * smoothstep(.5, .8, n21(vec2(v * 52. - uTime * 9., 13.)));
   float cross = smoothstep(.06, .0, abs(fract(ropePh / 6.2832 + .3) - .5) - .44) * smoothstep(.55, .85, n21(vec2(v * 20. - uTime * 3., d + 21.))) * smoothstep(.9, .3, e);
-  float foam = splash * smoothstep(.55, .8, n21(vec2(d * 6., v * 300. - uTime * 30.)));
+  float foam = splash * smoothstep(.55, .8, n21(vec2(d * 6., v * 200. - uTime * 30.)));
   col = mix(col, vec3(.98, 1., .9), clamp(specL * 1.4 + specR + l1 + l2 * .9 + cross * .5 + foam, 0., 1.));
   col = mix(col, vec3(.7, .93, .2), smoothstep(.78, .98, e) * .35);
   return vec4(col, a * mix(.97, .8, splash));
@@ -1754,7 +1754,7 @@ export function mountCanStage(o: CanStageOptions) {
     d.lx = e.clientX;
     d.lt = now;
     d.dist = dx;
-    d.target = Math.PI * 0.15555555555555556 * Math.tanh(dx / 300);
+    d.target = Math.PI * 0.15555555555555556 * Math.tanh(dx / 200);
     d.damping = 0.6;
     start();
   };
@@ -1788,7 +1788,7 @@ export function mountCanStage(o: CanStageOptions) {
         ev.preventDefault();
       };
       document.addEventListener("click", stop, { capture: true, once: true });
-      window.setTimeout(() => document.removeEventListener("click", stop, { capture: true }), 300);
+      window.setTimeout(() => document.removeEventListener("click", stop, { capture: true }), 200);
     }
     if (!claimed) return;
     const commit = Math.abs(dist) > 120 || (Math.abs(v) > 0.5 && Math.abs(dist) > 30);

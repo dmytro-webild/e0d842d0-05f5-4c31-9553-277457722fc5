@@ -45,11 +45,11 @@ function Count({ values, decimals, car, active }: { values: number[]; decimals?:
 export default function MetricsTwinCarFigures({
   label = "By the numbers",
   items = [
-    { label: "Power", suffix: "PS", values: [650, 887] },
-    { label: "Torque", suffix: "Nm", values: [800, 1280] },
-    { label: "0–100 km/h", suffix: "s", values: [2.7, 2.6], decimals: 1 },
-    { label: "Top speed", suffix: "km/h", values: [330, 345] },
-    { label: "Weight", suffix: "kg", values: [1640, 1634] },
+    { label: "Warranty", suffix: "yrs warranty", values: [15, 15] },
+    { label: "Protection Stack", suffix: "layers", values: [7, 7] },
+    { label: "Material Grade", suffix: "% TPU", values: [100, 100] },
+    { label: "Thickness Options", suffix: "MIL", values: [7.5, 10], decimals: 1 },
+    { label: "Quality Standard", suffix: "ISO 9001", values: [2015, 2015] },
   ],
   className,
 }: MetricsTwinCarFiguresProps) {

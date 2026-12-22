@@ -70,7 +70,7 @@ const LoaderGridWordmark = ({ brand = "Studio", status = "Loading", minWait = 0.
         <div className="absolute right-0 top-0 size-2.5 border-r border-t border-foreground/40" />
         <div className="absolute bottom-0 left-0 size-2.5 border-b border-l border-foreground/40" />
         <div className="absolute bottom-0 right-0 size-2.5 border-b border-r border-foreground/40" />
-        <p className="bg-[linear-gradient(90deg,color-mix(in_srgb,var(--foreground)_10%,transparent),var(--foreground),color-mix(in_srgb,var(--foreground)_10%,transparent))] bg-[length:300%_100%] bg-clip-text text-center text-[length:var(--text-h2)] uppercase leading-[0.9] text-transparent [animation:kit-gradient-run_2s_ease-in-out_infinite_alternate] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere] motion-reduce:[animation:none]">
+        <p className="bg-[linear-gradient(90deg,color-mix(in_srgb,var(--foreground)_10%,transparent),var(--foreground),color-mix(in_srgb,var(--foreground)_10%,transparent))] bg-[length:200%_100%] bg-clip-text text-center text-[length:var(--text-h2)] uppercase leading-[0.9] text-transparent [animation:kit-gradient-run_2s_ease-in-out_infinite_alternate] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere] motion-reduce:[animation:none]">
           {brand}
         </p>
         {status && (

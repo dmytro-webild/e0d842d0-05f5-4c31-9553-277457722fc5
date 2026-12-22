@@ -10,6 +10,7 @@ type HeroCopy = { title: string; titleMuted?: string; description?: string };
 type HeroTwinCarStageProps = {
   cars?: HeroCopy[];
   primaryButton?: { text: string; href: string };
+  secondaryButton?: { text: string; href: string };
   scrollLabel?: string;
   className?: string;
 };
@@ -19,10 +20,11 @@ const SOFT: [number, number, number, number] = [0.2, 0.7, 0.2, 1];
 
 export default function HeroTwinCarStage({
   cars = [
-    { title: "Born at", titleMuted: "330 km/h", description: "The 911 Turbo S. Six cylinders behind you, two turbochargers, and a car you could drive to work on Monday." },
-    { title: "Born at", titleMuted: "345 km/h", description: "The 918 Spyder. A V8 and two electric motors, 887 PS between them, and only 918 ever built." },
+    { title: "INVISIBLE ARMOR", titleMuted: "UP TO 15 YEARS", description: "Multi-layer TPU paint protection film, made in XO factories with premium raw materials and a warranty of up to 15 years." },
+    { title: "INVISIBLE ARMOR", titleMuted: "UP TO 15 YEARS", description: "Multi-layer TPU paint protection film, made in XO factories with premium raw materials and a warranty of up to 15 years." },
   ],
-  primaryButton = { text: "Compare both", href: "#features" },
+  primaryButton = { text: "Find a dealer", href: "/network" },
+  secondaryButton = { text: "Explore the film", href: "#process" },
   scrollLabel = "Scroll",
   className,
 }: HeroTwinCarStageProps) {
@@ -53,21 +55,31 @@ export default function HeroTwinCarStage({
           </h1>
           <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: shown ? 1 : 0 }} transition={{ duration: 1.2, ease: SOFT }} className="grid justify-items-start gap-[1.375rem] lg:justify-items-end lg:text-right">
             {copy?.description && <p className="max-w-[18.125rem] text-[length:var(--text-small)] leading-[1.6] text-muted-foreground">{copy.description}</p>}
-            {primaryButton && (
-              <a
-                href={primaryButton.href}
-                onClick={(e) => {
-                  const target = primaryButton.href.startsWith("#") ? document.querySelector(primaryButton.href) : null;
-                  if (!target || document.documentElement.classList.contains("lenis")) return;
-                  e.preventDefault();
-                  target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-                }}
-                className="btn-primary"
-              >
-                <p className="btn-label">{primaryButton.text}</p>
-                <div className="btn-arrow" aria-hidden="true" />
-              </a>
-            )}
+            <div className="flex flex-wrap items-center gap-3">
+              {primaryButton && (
+                <a
+                  href={primaryButton.href}
+                  className="btn-primary"
+                >
+                  <p className="btn-label">{primaryButton.text}</p>
+                  <div className="btn-arrow" aria-hidden="true" />
+                </a>
+              )}
+              {secondaryButton && (
+                <a
+                  href={secondaryButton.href}
+                  onClick={(e) => {
+                    const target = secondaryButton.href.startsWith("#") ? document.querySelector(secondaryButton.href) : null;
+                    if (!target || document.documentElement.classList.contains("lenis")) return;
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+                  }}
+                  className="btn-secondary"
+                >
+                  <p className="btn-label">{secondaryButton.text}</p>
+                </a>
+              )}
+            </div>
           </motion.div>
         </div>
         <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: shown ? 1 : 0 }} transition={{ duration: 1.2, ease: SOFT }} className="absolute bottom-[calc(3vh+4.875rem)] left-1/2 hidden -translate-x-1/2 justify-items-center gap-[0.625rem] lg:grid">

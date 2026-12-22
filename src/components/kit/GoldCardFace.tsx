@@ -45,7 +45,7 @@ const frame: CSSProperties = { backgroundImage: GOLD_FRAME, backgroundSize: "100
 
 const goldSheen: CSSProperties = {
   background: "linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.25) 42%, rgb(255 255 255 / 0.95) 50%, rgb(255 255 255 / 0.25) 58%, transparent 70%)",
-  backgroundSize: "300% 100%",
+  backgroundSize: "200% 100%",
   backgroundPositionX: "calc((1 - var(--mxf, 0.5)) * 100%)",
   mixBlendMode: "overlay",
   opacity: "calc(0.3 + 0.7 * var(--hover, 0))",

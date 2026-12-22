@@ -419,7 +419,7 @@ void main(){
   vec4 bk = bicubic(uBake, vUv);
   vec3 n = normalize(vec3(bk.g, sqrt(max(1. - bk.g * bk.g - bk.b * bk.b, .01)), bk.b));
   float vH = bk.r, vSh = bk.a;
-  float fd = 1. - smoothstep(300., 900., dist);
+  float fd = 1. - smoothstep(200., 900., dist);
   vec3 L = normalize(uSun + vec3(0., .12, 0.));
   vec2 tx = 4. / vec2(textureSize(uBake, 0));
   float ring = (texture2D(uBake, vUv + vec2(tx.x, 0.)).r + texture2D(uBake, vUv - vec2(tx.x, 0.)).r + texture2D(uBake, vUv + vec2(0., tx.y)).r + texture2D(uBake, vUv - vec2(0., tx.y)).r) * .25;
@@ -615,8 +615,8 @@ const fbm = (x: number, y: number, s: number, o = 5) => {
 type PeakDef = { sx: number; d: number; w: number; dp: number; h: number; base: number; seed: number; tip: [number, number]; res: [number, number]; pines: number; f?: number; soft?: number; sp?: number; grove?: number; top?: number; slope?: number };
 
 const PEAKS: PeakDef[] = [
-  { sx: 0.74, d: 380, w: 400, dp: 300, h: 140, base: 36, seed: 3, tip: [-0.08, 0.05], res: [400, 300], pines: 0.5 },
-  { sx: -0.98, d: 520, w: 420, dp: 300, h: 118, base: 38, seed: 7, tip: [0.12, 0], res: [300, 220], pines: 0.6 },
+  { sx: 0.74, d: 380, w: 400, dp: 200, h: 140, base: 36, seed: 3, tip: [-0.08, 0.05], res: [400, 200], pines: 0.5 },
+  { sx: -0.98, d: 520, w: 420, dp: 200, h: 118, base: 38, seed: 7, tip: [0.12, 0], res: [200, 220], pines: 0.6 },
   { sx: 0.3, d: 900, w: 760, dp: 420, h: 200, base: 70, seed: 5, tip: [0.15, 0], res: [220, 120], pines: 0.5, f: 1.4 },
   { sx: -0.35, d: 1500, w: 2400, dp: 600, h: 230, base: 70, seed: 11, tip: [-0.2, 0], res: [320, 90], pines: 0, f: 2.6 },
 ];
@@ -624,7 +624,7 @@ const PEAKS: PeakDef[] = [
 const FOOTHILLS: PeakDef[] = [
   { sx: -0.9, d: 210, w: 220, dp: 220, h: 62, base: 50, seed: 13, tip: [0.15, 0.1], res: [220, 220], pines: 0.4, f: 1.2, soft: 0.75, sp: 2.5, grove: 0.5, top: 0.8, slope: 0.6 },
   { sx: 0.95, d: 260, w: 240, dp: 240, h: 56, base: 50, seed: 17, tip: [-0.1, 0], res: [220, 220], pines: 0.4, f: 1.2, soft: 0.75, sp: 2.5, grove: 0.5, top: 0.8, slope: 0.6 },
-  { sx: 0.05, d: 150, w: 380, dp: 200, h: 36, base: 52, seed: 19, tip: [0, 0.1], res: [300, 160], pines: 0.5, f: 1.3, soft: 0.85, sp: 2.2, grove: 0.45, top: 0.9, slope: 0.6 },
+  { sx: 0.05, d: 150, w: 380, dp: 200, h: 36, base: 52, seed: 19, tip: [0, 0.1], res: [200, 160], pines: 0.5, f: 1.3, soft: 0.85, sp: 2.2, grove: 0.45, top: 0.9, slope: 0.6 },
 ];
 
 const HILLS: PeakDef[] = [

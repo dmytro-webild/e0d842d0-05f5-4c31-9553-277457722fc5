@@ -361,7 +361,7 @@ void main(){
     alb = mix(alb, vec3(1.), smoothstep(.3, .05, vW.y + (noise(vec2(vW.x + vW.z, uTime * .6)) - .5) * .2) * .6);
   } else if (k < 6.5) {
     float c1 = noise(vW.xz * .16), c2 = noise(vW.xz * .55 + 3.);
-    float fd = 1. - smoothstep(300., 1500., dist);
+    float fd = 1. - smoothstep(200., 1500., dist);
     n = normalize(n + vec3(c1 - .5, 0., c2 - .5) * .9 * fd);
     float shore = smoothstep(2.6, .9, vW.y + (c2 - .5) * 1.6);
     alb = mix(uLand * (.55 + .45 * c1) * (.8 + .3 * c2), uRock, shore);
@@ -568,7 +568,7 @@ const fjordY = (x: number, z: number) => {
   const c = Math.sin(z * 0.0009 + 1) * 80 + (fbm(z * 0.0012, 1, 21, 3) - 0.5) * 160;
   const side = x > c ? 1 : -1;
   const close = sstep(z, -4000, -2800);
-  const hw = (250 + (fbm(z * 0.003, side * 7, 22, 3) - 0.5) * 300 + sstep(z, -500, -100) * 60) * close;
+  const hw = (250 + (fbm(z * 0.003, side * 7, 22, 3) - 0.5) * 200 + sstep(z, -500, -100) * 60) * close;
   const d = Math.abs(x - c) - hw;
   if (d < 0) return -3 + d * 0.05;
   const H = (200 + 420 * fbm(x * 0.004, z * 0.004, 24, 5)) * (1 + (1 - close) * 0.6);
@@ -578,7 +578,7 @@ const fjordY = (x: number, z: number) => {
 };
 
 const lakeY = (x: number, z: number) => {
-  const zf = -820 - 520 * Math.exp(-(((x - 120) / 380) ** 2)) - (fbm(x * 0.0022, 2, 31, 3) - 0.5) * 300;
+  const zf = -820 - 520 * Math.exp(-(((x - 120) / 380) ** 2)) - (fbm(x * 0.0022, 2, 31, 3) - 0.5) * 200;
   const df = zf - z;
   const far = df > 0 ? (30 + 230 * fbm(x * 0.0025, z * 0.0025, 32, 4) ** 1.4) * (1 - Math.exp(-df / 260)) : df * 0.2;
   const xl = -230 - (fbm(z * 0.004, 3, 33, 3) - 0.5) * 200 + sstep(z, -300, -150) * 70;

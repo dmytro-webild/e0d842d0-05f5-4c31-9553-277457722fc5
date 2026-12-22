@@ -14,7 +14,7 @@ interface ButtonElasticProps {
 }
 
 const ButtonElastic = ({ text = "Get started", href = "#", onClick, className = "" }: ButtonElasticProps) => {
-  const scale = useSpring(1, { stiffness: 300, damping: 10 });
+  const scale = useSpring(1, { stiffness: 200, damping: 10 });
   const scaleX = useTransform(scale, [1, 1.08], [1, 1.08]);
   const scaleY = useTransform(scale, [1, 1.08], [1, 0.95]);
 

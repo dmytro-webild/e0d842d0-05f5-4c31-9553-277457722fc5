@@ -22,8 +22,8 @@ const CursorLabel = ({ label = "View", active, tone = "dark", className = "" }: 
   const shownRef = useRef(shown);
   const rawX = useMotionValue(-200);
   const rawY = useMotionValue(-200);
-  const x = useSpring(rawX, { stiffness: 300, damping: 30 });
-  const y = useSpring(rawY, { stiffness: 300, damping: 30 });
+  const x = useSpring(rawX, { stiffness: 200, damping: 30 });
+  const y = useSpring(rawY, { stiffness: 200, damping: 30 });
 
   useEffect(() => {
     shownRef.current = shown;

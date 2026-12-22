@@ -18,10 +18,10 @@ const EASE: [number, number, number, number] = [0.2, 0.7, 0.2, 1];
 
 export default function CtaTwinCarSwap({
   cars = [
-    { label: "The everyday weapon", title: "Drive it", titleMuted: "daily", buttonText: "Drive the 918" },
-    { label: "The hypercar", title: "Only", titleMuted: "918", buttonText: "Drive the 911" },
+    { label: "XO Paint Protection Film", title: "Protect your", titleMuted: "vehicle.", buttonText: "Switch finish" },
+    { label: "Up to 15-Year Warranty", title: "Invisible armor", titleMuted: "by XO.", buttonText: "Switch finish" },
   ],
-  secondaryButton,
+  secondaryButton = { text: "Find a dealer", href: "/network" },
   hold = true,
   className,
 }: CtaTwinCarSwapProps) {

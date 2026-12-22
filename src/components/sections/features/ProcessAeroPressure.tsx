@@ -24,25 +24,30 @@ type ProcessAeroPressureProps = {
 const EASE: [number, number, number, number] = [0.2, 0.7, 0.2, 1];
 const POSES = ["aero1", "aero2", "aero3"];
 
-const shared = [
-  { title: "Stagnation", description: "At the nose the air stops dead. Highest pressure on the whole car." },
-  { title: "Over the roof", description: "The flow speeds up over the glass and roof, and the pressure drops. That suction is lift." },
+const layerSteps: Step[] = [
+  { title: "1. Nano Ceramic Top Coat", description: "High gloss, repels water and dirt." },
+  { title: "2. Self-Healing Coating", description: "Fine scratches disappear with heat and sun." },
+  { title: "3. Clear Protective Top Coat", description: "Extra scratch resistance and clarity." },
+  { title: "4. TPU Base Layer", description: "Flexible, strong, absorbs surface impacts." },
+  { title: "5. PCDL Base Layer", description: "Reinforces the film's structure." },
+  { title: "6. German Adhesive", description: "Even, stable adhesion." },
+  { title: "7. Release Film", description: "Protects the adhesive, removed at install." },
 ];
 
 export default function ProcessAeroPressure({
-  label = "Aerodynamics",
-  title = "Where the",
-  titleEnd = "air",
-  titleMuted = "hits",
+  label = "Technology",
+  title = "7 layers.",
+  titleEnd = "One invisible",
+  titleMuted = "shield.",
   cars = [
-    { items: [...shared, { title: "The tail", description: "The active rear wing rises with speed, and the front spoiler deploys in three stages. Together they pull the car into the road." }] },
-    { items: [...shared, { title: "The tail", description: "In race mode the rear wing tilts steeper and the underbody flaps open, adding grip right where the hybrid system needs it." }] },
+    { items: layerSteps },
+    { items: layerSteps },
   ],
-  legendLabel = "Surface pressure",
-  lowLabel = "Suction",
-  highLabel = "Pressure",
-  speedLabel = "km/h air",
-  forceLabel = "kg downforce (est.)",
+  legendLabel = "Layer Stack Specs",
+  lowLabel = "Base Release",
+  highLabel = "Top Ceramic",
+  speedLabel = "Layers",
+  forceLabel = "Years Warranty",
   className,
 }: ProcessAeroPressureProps) {
   const reduce = useReducedMotion();

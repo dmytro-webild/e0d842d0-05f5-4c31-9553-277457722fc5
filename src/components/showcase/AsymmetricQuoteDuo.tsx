@@ -195,7 +195,7 @@ const AsymmetricQuoteDuo = ({
                           <circle cx="50" cy="50" r="22" fill="none" stroke="currentColor" strokeWidth="9" />
                         </motion.svg>
                       )}
-                      <blockquote className={cn("relative m-0 max-w-[28ch] overflow-hidden pb-[0.12em] text-balance text-[24px] leading-[1.15] tracking-[-0.02em] min-[880px]:text-[38px]", item.quote.length > 150 && "max-w-[34ch] text-[20px] min-[880px]:text-[28px]", item.quote.length > 300 && "max-w-[42ch] text-[18px] min-[880px]:text-[22px]")}>
+                      <blockquote className={cn("relative m-0 max-w-[28ch] overflow-hidden pb-[0.12em] text-balance text-[24px] leading-[1.15] tracking-[-0.02em] min-[880px]:text-[38px]", item.quote.length > 150 && "max-w-[34ch] text-[20px] min-[880px]:text-[28px]", item.quote.length > 200 && "max-w-[42ch] text-[18px] min-[880px]:text-[22px]")}>
                         <motion.p
                           variants={reduce ? undefined : {
                             enter: { y: "105%" },

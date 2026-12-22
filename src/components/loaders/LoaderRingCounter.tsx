@@ -29,7 +29,7 @@ export default function LoaderRingCounter({ brand = "Halo", maxWait = 6000, exit
     if (!playing) return;
     introSignal.claim();
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const load = reduced ? 300 : 1900;
+    const load = reduced ? 200 : 1900;
     const t0 = performance.now();
     let ready = false;
     const offReady = introSignal.onReady(() => {

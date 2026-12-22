@@ -16,23 +16,32 @@ const STOPS = ["top-[12%]", "top-[45%]", "top-[78%]"];
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+const DEFAULT_PARTS: Part[] = [
+  {
+    title: "Nano Ceramic &",
+    titleEnd: "Self-Healing Top Coat",
+    label: "Layers 01–03",
+    description: "1. Nano Ceramic Top Coat: high gloss, repels water and dirt. 2. Self-Healing Coating: fine scratches disappear with heat and sun. 3. Clear Protective Top Coat: extra scratch resistance and clarity.",
+  },
+  {
+    title: "TPU & PCDL",
+    titleEnd: "Core Base Layers",
+    label: "Layers 04–05",
+    description: "4. TPU Base Layer: flexible, strong, absorbs surface impacts. 5. PCDL Base Layer: reinforces the film's structure for maximum durability.",
+  },
+  {
+    title: "German Adhesive &",
+    titleEnd: "Release Film",
+    label: "Layers 06–07",
+    description: "6. German Adhesive: even, stable adhesion without damaging factory paint. 7. Release Film: protects the adhesive, removed cleanly at installation.",
+  },
+];
+
 export default function FeaturesCarAnatomy({
-  ariaLabel = "Details",
+  ariaLabel = "7 Layers Structure",
   cars = [
-    {
-      items: [
-        { title: "Ceramic", titleEnd: "stopping power", label: "Front brake", description: "Carbon-ceramic brakes behind 21-inch rear wheels, with ten-piston calipers at the front. They shrug off lap after lap without fading." },
-        { title: "Flat-six,", titleEnd: "twin turbo", label: "Engine", description: "3.7 litres, two variable-geometry turbochargers, 650 PS. It sits behind the rear axle, where it has always been." },
-        { title: "A cabin", titleEnd: "for every day", label: "Cockpit", description: "Two proper seats, a usable boot and air conditioning that works. The fastest 911 is still the one you can live with." },
-      ],
-    },
-    {
-      items: [
-        { title: "Wheels", titleEnd: "in acid green", label: "Front brake", description: "Magnesium wheels, carbon-ceramic discs and the acid-green calipers that marked every Porsche hybrid of the era." },
-        { title: "V8 plus", titleEnd: "two motors", label: "Engine", description: "A 4.6-litre V8 from the RS Spyder race car, plus an electric motor on each axle. 887 PS and 1,280 Nm combined." },
-        { title: "Top-exit", titleEnd: "exhausts", label: "Cockpit", description: "The exhaust pipes leave through the top of the engine cover, straight above the V8, so the hot gas never touches the bodywork." },
-      ],
-    },
+    { items: DEFAULT_PARTS },
+    { items: DEFAULT_PARTS },
   ],
   className,
 }: FeaturesCarAnatomyProps) {
