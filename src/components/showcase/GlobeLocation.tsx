@@ -82,6 +82,7 @@ const GlobeLocation = ({ locations, zoom = 2.5, linkLabel = "Get directions", ar
 
     const init = async () => {
       const [lib, worker] = await Promise.all([
+        // @ts-expect-error module missing
         import("maplibre-gl"),
         import("maplibre-gl/dist/maplibre-gl-worker.mjs?url"),
         import("maplibre-gl/dist/maplibre-gl.css"),
@@ -93,7 +94,6 @@ const GlobeLocation = ({ locations, zoom = 2.5, linkLabel = "Get directions", ar
       try {
         map = new lib.Map({
         container: mapEl,
-        // @ts-expect-error type incompatibility
         style: flatStyle(wrap),
         center: [lng + 60, Math.max(-20, Math.min(20, lat - 10))],
         zoom: 1.2,
@@ -116,7 +116,6 @@ const GlobeLocation = ({ locations, zoom = 2.5, linkLabel = "Get directions", ar
         el.className = "grid size-5 cursor-pointer place-items-center rounded-full bg-foreground/50 text-transparent outline-offset-[0.35rem] transition-[width,height,background-color,color] duration-300 data-[active=true]:size-9 data-[active=true]:bg-accent data-[active=true]:text-accent-foreground data-[active=true]:outline data-[active=true]:outline-1 data-[active=true]:outline-foreground/40";
         el.innerHTML = PIN_SVG;
         el.addEventListener("click", () => setActive(i));
-        // @ts-expect-error type incompatibility
         new lib.Marker({ element: el }).setLngLat([mLng, mLat]).addTo(map);
         return el;
       });
