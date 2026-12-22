@@ -79,7 +79,7 @@ const DEFAULT_CARS: CarSpec[] = [
     paintMaterial: "body_main",
     wheels: "wheel_rim|tire_main|discs_Discs",
     tail: "^red_light_main$",
-    paint: { color: "rgb(200, 205, 210)", metalness: 0.85, roughness: 0.12 },
+    paint: { color: "rgb(200, 205, 210)", metalness: 0.85, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.8 },
     topSpeed: 330,
     downforce: 170,
     engine: [-1.7, 0.8, 0],
@@ -93,7 +93,7 @@ const DEFAULT_CARS: CarSpec[] = [
     turn: Math.PI / 2,
     paintMaterial: "Body_Paint_-_GT_Silver_Metalic",
     wheels: "DEF-?Wheel(?!Brake)",
-    paint: { color: "rgb(200, 205, 210)", metalness: 0.15, roughness: 0.85 },
+    paint: { color: "rgb(200, 205, 210)", metalness: 0.15, roughness: 0.85, clearcoat: 0, clearcoatRoughness: 1.0, envMapIntensity: 0.2 },
     accent: "rgb(225, 29, 42)",
     topSpeed: 345,
     downforce: 240,
@@ -642,7 +642,15 @@ export default function CarDuoStage({ cars = DEFAULT_CARS, label = "Choose a car
       const c = new THREE.Color().setStyle(p.color);
       busy(1);
       later(gsap.to(l.paint.color, { r: c.r, g: c.g, b: c.b, duration: 0.7 * d }));
-      later(gsap.to(l.paint, { metalness: p.metalness, roughness: p.roughness, duration: 0.7 * d }));
+      later(
+        gsap.to(l.paint, {
+          metalness: p.metalness,
+          roughness: p.roughness,
+          clearcoat: p.clearcoat ?? (p.roughness < 0.2 ? 1 : p.roughness < 0.6 ? 0.25 : 0),
+          clearcoatRoughness: p.clearcoatRoughness ?? (p.roughness < 0.2 ? 0.03 : p.roughness < 0.6 ? 0.5 : 1.0),
+          duration: 0.7 * d,
+        })
+      );
       later(gsap.to(l.u.carbon, { value: p.carbon ? 1 : 0, duration: 0.9 * d }));
     };
     carDuo.connect({ pick, paint });
@@ -1086,9 +1094,11 @@ export default function CarDuoStage({ cars = DEFAULT_CARS, label = "Choose a car
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div className="absolute inset-0 bg-background [background-image:var(--stage-backdrop)]" />
         <div ref={wordRef} className="absolute inset-0 grid place-items-center pb-[44vh] will-change-transform lg:pb-[14vh]">
-          <p data-car-copy className="whitespace-nowrap text-[length:clamp(10.625rem,36vw,38.75rem)] font-light leading-none tracking-[-0.05em] text-foreground [font-family:var(--font-heading)] [font-stretch:125%] [font-weight:var(--heading-weight)]">{cars[car]?.code}</p>
+          <p data-car-copy className="whitespace-nowrap text-[length:clamp(10.625rem,36vw,38.75rem)] font-light leading-none tracking-[-0.05em] [font-family:var(--font-heading)] [font-stretch:125%] [font-weight:var(--heading-weight)]">
+            <span className="text-[#0c0c0c]">X</span><span className="text-[#E11D2A]">O</span>
+          </p>
         </div>
-        <div ref={veilRef} className="absolute inset-0 bg-deep" />
+        <div ref={veilRef} className="absolute inset-0 bg-background" />
         <canvas ref={canvasRef} className="absolute inset-0 block size-full" />
       </div>
       <div ref={spotRef} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[2] opacity-0 transition-opacity duration-500 data-[on]:opacity-100">
@@ -1096,7 +1106,7 @@ export default function CarDuoStage({ cars = DEFAULT_CARS, label = "Choose a car
           <div className="absolute inset-[6px] rounded-full bg-white" />
           <div className="absolute -inset-[10px] rounded-full border border-white/80 motion-safe:animate-[car-ping_2.2s_infinite]" />
         </div>
-        <p className="absolute left-[22px] top-[-14px] whitespace-nowrap rounded-[var(--radius-button)] border border-border bg-card/62 px-[0.75rem] py-[0.375rem] text-[length:0.6875rem] font-medium leading-[normal] text-foreground backdrop-blur-[12px]" />
+        <p className="absolute left-[22px] top-[-14px] whitespace-nowrap rounded-[var(--radius-button)] border border-border bg-card/62 px-[0.75rem] py-[0.375rem] text-[length:0.6875rem] font-medium leading-[normal] text-[#0c0c0c] backdrop-blur-[12px]" />
       </div>
       <div
         role="group"
@@ -1110,7 +1120,7 @@ export default function CarDuoStage({ cars = DEFAULT_CARS, label = "Choose a car
             aria-pressed={car === i}
             disabled={swapping}
             onClick={() => carDuo.pick(i)}
-            className="flex cursor-pointer items-center gap-[8px] rounded-full py-[4px] pl-[4px] pr-[14px] text-[length:var(--text-label)] font-medium text-muted-foreground transition-colors duration-300 hover:text-foreground disabled:cursor-wait aria-pressed:bg-primary aria-pressed:text-primary-foreground lg:gap-[12px] lg:py-[5px] lg:pl-[5px] lg:pr-[20px] lg:text-[length:var(--text-small)]"
+            className="flex cursor-pointer items-center gap-[8px] rounded-full py-[4px] pl-[4px] pr-[14px] text-[length:var(--text-label)] font-medium text-[#0c0c0c] transition-colors duration-300 hover:text-[#E11D2A] disabled:cursor-wait aria-pressed:bg-[#e4e4e3] aria-pressed:border aria-pressed:border-[#E11D2A] aria-pressed:text-[#E11D2A] aria-pressed:font-bold lg:gap-[12px] lg:py-[5px] lg:pl-[5px] lg:pr-[20px] lg:text-[length:var(--text-small)]"
           >
             {thumbs[i] ? (
               <img src={thumbs[i]} alt="" loading="lazy" decoding="async" className="h-[28px] w-[54px] shrink-0 rounded-full bg-white/92 object-contain lg:h-[38px] lg:w-[76px]" />

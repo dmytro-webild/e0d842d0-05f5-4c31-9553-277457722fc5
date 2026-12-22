@@ -39,15 +39,15 @@ export default function AboutTwinCarIntro({
       <div className="mx-auto w-[var(--container)]">
         <div className="max-w-[33.75rem]">
           <motion.div {...rise(0)} className="flex items-center gap-[0.625rem]">
-            <div aria-hidden="true" className="size-[6px] shrink-0 rounded-full bg-accent transition-colors duration-500" />
-            <p className="text-[length:var(--text-label)] font-medium leading-[normal] tracking-[0.01em] text-foreground">{label}</p>
+            <div aria-hidden="true" className="size-[6px] shrink-0 rounded-full bg-[#E11D2A] transition-colors duration-500" />
+            <p className="text-[length:var(--text-label)] font-medium leading-[normal] tracking-[0.01em] text-[#0c0c0c]">{label}</p>
           </motion.div>
-          <motion.h2 {...rise(0)} className="mb-[1.625rem] mt-[1.375rem] text-[length:var(--text-h1)] text-foreground">
-            <div className="block">{copy?.title}</div>
-            {copy?.titleEnd && <div className="block">{copy.titleEnd}</div>}
+          <motion.h2 {...rise(0)} className="mb-[1.625rem] mt-[1.375rem] text-[length:var(--text-h1)] text-[#0c0c0c]">
+            <div className="block text-[#0c0c0c]">{copy?.title}</div>
+            {copy?.titleEnd && <div className="block text-[#E11D2A]">{copy.titleEnd}</div>}
           </motion.h2>
           {copy?.description && (
-            <motion.p {...rise(0)} className="max-w-[23.75rem] text-[length:var(--text-body)] leading-[1.65] text-muted-foreground [text-shadow:var(--text-halo)]">
+            <motion.p {...rise(0)} className="max-w-[23.75rem] text-[length:var(--text-body)] leading-[1.65] text-[#0c0c0c]">
               {copy.description}
             </motion.p>
           )}

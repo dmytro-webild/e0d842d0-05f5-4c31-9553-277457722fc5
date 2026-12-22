@@ -58,16 +58,16 @@ export default function FeaturesCarAnatomy({
           {items.map((item, i) => (
             <div key={i} data-car-part={i} className="absolute bottom-[12vh] left-0 max-w-[27.5rem] pointer-events-none translate-y-[20px] opacity-0 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] data-[on]:pointer-events-auto data-[on]:translate-y-0 data-[on]:opacity-100">
               <div className="flex items-center gap-[0.625rem]">
-                <div aria-hidden="true" className="size-[6px] shrink-0 rounded-full bg-accent transition-colors duration-500" />
-                <p className="text-[length:var(--text-label)] font-medium leading-[normal] tracking-[0.01em] text-foreground tabular-nums">
+                <div aria-hidden="true" className="size-[6px] shrink-0 rounded-full bg-[#E11D2A] transition-colors duration-500" />
+                <p className="text-[length:var(--text-label)] font-medium leading-[normal] tracking-[0.01em] text-[#E11D2A] tabular-nums font-mono">
                   {`${pad(i + 1)} / ${pad(items.length)}`}
                 </p>
               </div>
-              <h3 className="mb-[1.125rem] mt-[1rem] text-[length:var(--text-h2)] text-foreground">
-                <div className="block">{item.title}</div>
-                {item.titleEnd && <div className="block">{item.titleEnd}</div>}
+              <h3 className="mb-[1.125rem] mt-[1rem] text-[length:var(--text-h2)] text-[#0c0c0c]">
+                <div className="block text-[#0c0c0c]">{item.title}</div>
+                {item.titleEnd && <div className="block text-[#E11D2A]">{item.titleEnd}</div>}
               </h3>
-              {item.description && <p className="max-w-[23.75rem] text-[length:var(--text-body)] leading-[1.65] text-muted-foreground [text-shadow:var(--text-halo)]">{item.description}</p>}
+              {item.description && <p className="max-w-[23.75rem] text-[length:var(--text-body)] leading-[1.65] text-[#0c0c0c]">{item.description}</p>}
             </div>
           ))}
         </div>

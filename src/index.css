@@ -8,8 +8,8 @@
 }
 
 :root {
-  --primary-cta: #0c0c0c;
-  --primary-cta-text: #f4f4f3;
+  --primary-cta: #e4e4e3;
+  --primary-cta-text: #0c0c0c;
   --secondary-cta: #e4e4e3;
   --secondary-cta-text: #0c0c0c;
   --background-accent: #E11D2A;
@@ -17,25 +17,25 @@
   --background: #e8e8e7;
   --foreground: #0c0c0c;
   --card: #f0f0ef;
-  --card-foreground: var(--foreground);
+  --card-foreground: #0c0c0c;
   --popover: var(--card);
-  --popover-foreground: var(--foreground);
+  --popover-foreground: #0c0c0c;
   --primary: var(--primary-cta);
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
   --muted: #e4e4e3;
-  --muted-foreground: color-mix(in srgb, var(--foreground) 56%, transparent);
-  --muted-heading: #8f8f8e;
-  --accent: var(--background-accent);
+  --muted-foreground: #0c0c0c;
+  --muted-heading: #E11D2A;
+  --accent: #E11D2A;
   --accent-foreground: #ffffff;
-  --deep: #060606;
-  --deep-foreground: #f4f4f3;
+  --deep: #e8e8e7;
+  --deep-foreground: #0c0c0c;
   --destructive: #b3261e;
   --destructive-foreground: #ffffff;
-  --border: color-mix(in srgb, var(--foreground) 13%, transparent);
+  --border: color-mix(in srgb, #0c0c0c 15%, transparent);
   --input: var(--border);
-  --ring: var(--primary-cta);
+  --ring: #E11D2A;
 
   --pressure: var(--accent);
   --stage-grey: color-mix(in srgb, var(--foreground) 52%, var(--background));
@@ -229,25 +229,27 @@
   }
 
   .btn-primary {
-    background: var(--primary);
-    color: var(--primary-foreground);
+    background: #e4e4e3;
+    color: #0c0c0c;
+    border: 1px solid color-mix(in srgb, #0c0c0c 18%, transparent);
   }
 
   .btn-primary:hover,
   .btn-primary:focus-visible {
     gap: 1.375rem;
-    background: color-mix(in srgb, var(--primary) 80%, black);
+    background: #d8d8d7;
   }
 
   .btn-secondary {
-    background: color-mix(in srgb, var(--foreground) 8%, transparent);
-    color: var(--foreground);
+    background: #e4e4e3;
+    color: #0c0c0c;
+    border: 1px solid color-mix(in srgb, #0c0c0c 18%, transparent);
   }
 
   .btn-secondary:hover,
   .btn-secondary:focus-visible {
     gap: 1.375rem;
-    background: color-mix(in srgb, var(--foreground) 14%, transparent);
+    background: #d8d8d7;
   }
 
   .btn-arrow {
@@ -258,17 +260,15 @@
     width: 2.25rem;
     height: 2.25rem;
     border-radius: 999px;
+    background: #E11D2A;
+    color: #ffffff;
     transition: transform 0.4s var(--ease-out);
   }
 
-  .btn-primary .btn-arrow {
-    background: var(--primary-foreground);
-    color: var(--primary);
-  }
-
+  .btn-primary .btn-arrow,
   .btn-secondary .btn-arrow {
-    background: var(--foreground);
-    color: var(--background);
+    background: #E11D2A;
+    color: #ffffff;
   }
 
   .btn-arrow::before {

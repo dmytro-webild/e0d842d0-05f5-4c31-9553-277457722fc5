@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-export type CarPaint = { name?: string; color: string; metalness: number; roughness: number; carbon?: boolean };
+export type CarPaint = { name?: string; color: string; metalness: number; roughness: number; clearcoat?: number; clearcoatRoughness?: number; envMapIntensity?: number; carbon?: boolean };
 
 type CarDuoState = { car: number; progress: number; swatch: number[]; lit: boolean; swapping: boolean; failed: boolean };
 

@@ -57,17 +57,17 @@ export default function FeaturesTwinCompare({
       <div className="mx-auto w-[var(--container)]">
         <div className="flex flex-col items-center text-center">
           <motion.div {...rise(0)} className="flex items-center gap-[0.625rem]">
-            <div aria-hidden="true" className="size-[6px] shrink-0 rounded-full bg-accent transition-colors duration-500" />
-            <p className="text-[length:var(--text-label)] font-medium leading-[normal] tracking-[0.01em] text-foreground">{label}</p>
+            <div aria-hidden="true" className="size-[6px] shrink-0 rounded-full bg-[#E11D2A] transition-colors duration-500" />
+            <p className="text-[length:var(--text-label)] font-medium leading-[normal] tracking-[0.01em] text-[#0c0c0c]">{label}</p>
           </motion.div>
-          <motion.h2 {...rise(0)} className="mb-[1.625rem] mt-[1.375rem] text-[length:var(--text-h1)] text-foreground">
-            <div className="block">{title}</div>
+          <motion.h2 {...rise(0)} className="mb-[1.625rem] mt-[1.375rem] text-[length:var(--text-h1)] text-[#0c0c0c]">
+            <div className="block text-[#0c0c0c]">{title}</div>
             <div className="block">
-              {titleEnd && <div className="inline">{titleEnd}</div>} {titleMuted &&<div className="inline text-[color:var(--muted-heading)]">{titleMuted}</div>}
+              {titleEnd && <div className="inline text-[#0c0c0c]">{titleEnd}</div>} {titleMuted &&<div className="inline text-[#E11D2A]">{titleMuted}</div>}
             </div>
           </motion.h2>
           {description && (
-            <motion.p {...rise(0)} className="max-w-[23.75rem] text-[length:var(--text-body)] leading-[1.65] text-muted-foreground [text-shadow:var(--text-halo)]">
+            <motion.p {...rise(0)} className="max-w-[23.75rem] text-[length:var(--text-body)] leading-[1.65] text-[#0c0c0c]">
               {description}
             </motion.p>
           )}
@@ -76,16 +76,16 @@ export default function FeaturesTwinCompare({
           <div className="border-b border-border" />
           {columns.map((name, i) => (
             <div key={i} className="flex items-center gap-[0.3125rem] whitespace-nowrap border-b border-border py-[0.75rem] pr-[0.5rem] pt-[1.25rem] lg:gap-[0.625rem] lg:py-[1.0625rem] lg:pr-[1.125rem] lg:pt-[1.25rem]">
-              {car === i && <div aria-hidden="true" className="size-[6px] shrink-0 rounded-full bg-accent" />}
-              <p className={cn("min-w-0 text-[length:0.6875rem] font-normal uppercase leading-[normal] tracking-[-0.03em] [font-family:var(--font-heading)] lg:text-[length:1.25rem]", car === i ? "text-foreground" : "text-[color:var(--muted-heading)]")}>{name}</p>
+              {car === i && <div aria-hidden="true" className="size-[6px] shrink-0 rounded-full bg-[#E11D2A]" />}
+              <p className={cn("min-w-0 text-[length:0.6875rem] font-normal uppercase leading-[normal] tracking-[-0.03em] [font-family:var(--font-heading)] lg:text-[length:1.25rem]", car === i ? "text-[#E11D2A]" : "text-[#0c0c0c]")}>{name}</p>
             </div>
           ))}
           {rows.map((row, r) => {
             const edge = r < rows.length - 1 ? "border-b border-border" : "";
             return [
-              <p key={`k${r}`} className={cn("py-[0.75rem] pr-[0.5rem] text-[length:var(--text-label)] text-muted-foreground lg:py-[1.0625rem] lg:pr-[1.125rem]", edge)}>{row.label}</p>,
+              <p key={`k${r}`} className={cn("py-[0.75rem] pr-[0.5rem] text-[length:var(--text-label)] text-[#0c0c0c] font-medium lg:py-[1.0625rem] lg:pr-[1.125rem]", edge)}>{row.label}</p>,
               ...columns.map((_, c) => (
-                <p key={`v${r}-${c}`} className={cn("py-[0.75rem] pr-[0.5rem] text-[length:var(--text-label)] text-foreground tabular-nums lg:py-[1.0625rem] lg:pr-[1.125rem] lg:text-[length:var(--text-small)]", edge)}>{row.values[c] ?? ""}</p>
+                <p key={`v${r}-${c}`} className={cn("py-[0.75rem] pr-[0.5rem] text-[length:var(--text-label)] text-[#0c0c0c] tabular-nums lg:py-[1.0625rem] lg:pr-[1.125rem] lg:text-[length:var(--text-small)]", edge)}>{row.values[c] ?? ""}</p>
               )),
             ];
           })}

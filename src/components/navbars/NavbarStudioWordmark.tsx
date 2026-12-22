@@ -28,7 +28,7 @@ const DEFAULT_NAV_ITEMS: NavItem[] = [
 const NavbarStudioWordmark = ({
   brand = "XO",
   brandMark = "",
-  brandEnd = "PPF",
+  brandEnd = "CAR DETAILS",
   href = "/#hero",
   navItems = DEFAULT_NAV_ITEMS,
   alwaysVisible,
@@ -50,13 +50,13 @@ const NavbarStudioWordmark = ({
       <div className="flex items-center justify-between px-[var(--gutter)] py-[1.25rem]">
         <a
           href={href}
-          className="flex items-center gap-1.5 text-[length:var(--text-wordmark)] font-semibold leading-[normal] tracking-[0.02em] text-foreground [font-family:var(--font-heading)]"
+          className="flex items-center gap-1.5 text-[length:var(--text-wordmark)] font-semibold leading-[normal] tracking-[0.02em] text-[#0c0c0c] [font-family:var(--font-heading)]"
         >
-          <span className="text-xl font-bold tracking-tighter">
+          <span className="text-xl font-bold tracking-tighter text-[#0c0c0c]">
             {brand.charAt(0)}<span className="text-[#E11D2A]">{brand.slice(1) || "O"}</span>
           </span>
-          {brandMark && <span className="text-muted-foreground">{brandMark}</span>}
-          {brandEnd && <span className="text-xs font-mono uppercase text-muted-foreground tracking-widest pl-0.5">{brandEnd}</span>}
+          {brandMark && <span className="text-[#0c0c0c]">{brandMark}</span>}
+          {brandEnd && <span className="text-xs font-mono uppercase text-[#0c0c0c] font-semibold tracking-widest pl-0.5">{brandEnd}</span>}
         </a>
 
         {navItems && navItems.length > 0 && (
@@ -70,7 +70,7 @@ const NavbarStudioWordmark = ({
                   <a
                     key={item.label}
                     href={item.href}
-                    className="text-xs md:text-sm font-mono uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
+                    className="text-xs md:text-sm font-mono uppercase tracking-widest text-[#0c0c0c] hover:text-[#E11D2A] transition-colors"
                   >
                     {item.label}
                   </a>
@@ -81,7 +81,7 @@ const NavbarStudioWordmark = ({
                   key={item.label}
                   to={item.href}
                   className={`text-xs md:text-sm font-mono uppercase tracking-widest transition-colors ${
-                    isActive ? "text-accent font-semibold" : "text-muted-foreground hover:text-foreground"
+                    isActive ? "text-[#E11D2A] font-semibold" : "text-[#0c0c0c] hover:text-[#E11D2A]"
                   }`}
                 >
                   {item.label}
