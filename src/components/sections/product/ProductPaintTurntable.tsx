@@ -16,12 +16,17 @@ type ProductPaintTurntableProps = {
 };
 
 const EASE: [number, number, number, number] = [0.2, 0.7, 0.2, 1];
-const CARBON = "radial-gradient(circle at 35% 30%, color-mix(in srgb, white 33%, transparent), transparent 55%), repeating-conic-gradient(color-mix(in srgb, var(--foreground) 82%, white) 0 25%, var(--foreground) 0 50%) 0 0 / 6px 6px";
 
 const FINISH_ITEMS: Swatch[] = [
-  { name: "Gloss PPF — High clarity & shine", color: "rgb(200, 205, 210)", metalness: 0.9, roughness: 0.08 },
-  { name: "Satin Matte PPF — Silky touch finish", color: "rgb(180, 185, 190)", metalness: 0.3, roughness: 0.55 },
-  { name: "Matte PPF — Up to 90% matte protection", color: "rgb(160, 165, 170)", metalness: 0.1, roughness: 0.88 },
+  { name: "Gloss PPF — High clarity & shine", color: "rgb(200, 205, 210)", metalness: 0.85, roughness: 0.05, clearcoat: 1.0, clearcoatRoughness: 0.03, envMapIntensity: 1.8 },
+  { name: "Satin Matte PPF — Silky touch finish", color: "rgb(200, 205, 210)", metalness: 0.5, roughness: 0.4, clearcoat: 0.25, clearcoatRoughness: 0.5, envMapIntensity: 0.8 },
+  { name: "Matte PPF — Up to 90% matte protection", color: "rgb(200, 205, 210)", metalness: 0.15, roughness: 0.85, clearcoat: 0.0, clearcoatRoughness: 1.0, envMapIntensity: 0.2 },
+];
+
+const SPHERE_BACKGROUNDS = [
+  "radial-gradient(circle at 35% 30%, #ffffff 0%, rgba(255,255,255,0.7) 20%, rgb(200, 205, 210) 55%, rgb(130, 135, 140) 100%)",
+  "radial-gradient(circle at 35% 30%, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.25) 35%, rgb(200, 205, 210) 70%, rgb(145, 150, 155) 100%)",
+  "radial-gradient(circle at 35% 30%, rgba(255,255,255,0.25) 0%, rgb(195, 200, 205) 50%, rgb(155, 160, 165) 100%)",
 ];
 
 export default function ProductPaintTurntable({
@@ -53,12 +58,12 @@ export default function ProductPaintTurntable({
       <div className="sticky top-0 h-svh">
         <div className="mx-auto w-[var(--container)] pt-[12vh] lg:pt-[16vh]">
           <motion.div {...rise(0)} className="flex items-center gap-[0.625rem]">
-            <div aria-hidden="true" className="size-[6px] shrink-0 rounded-full bg-accent transition-colors duration-500" />
-            <p className="text-[length:var(--text-label)] font-medium leading-[normal] tracking-[0.01em] text-foreground">{label}</p>
+            <div aria-hidden="true" className="size-[6px] shrink-0 rounded-full bg-[#E11D2A] transition-colors duration-500" />
+            <p className="text-[length:var(--text-label)] font-medium leading-[normal] tracking-[0.01em] text-[#0c0c0c]">{label}</p>
           </motion.div>
-          <motion.h2 {...rise(0)} className="mb-[1.625rem] mt-[1.375rem] text-[length:var(--text-h1)] text-foreground">
-            <div className="block">{title}</div>
-            {titleMuted && <div className="block text-[color:var(--muted-heading)]">{titleMuted}</div>}
+          <motion.h2 {...rise(0)} className="mb-[1.625rem] mt-[1.375rem] text-[length:var(--text-h1)] text-[#0c0c0c]">
+            <div className="block text-[#0c0c0c]">{title}</div>
+            {titleMuted && <div className="block text-[#E11D2A]">{titleMuted}</div>}
           </motion.h2>
           <motion.div {...rise(0)} className="mt-[1.875rem] grid gap-[6px]">
             {items.map((item, i) => (
@@ -67,12 +72,15 @@ export default function ProductPaintTurntable({
                 type="button"
                 aria-pressed={active === i}
                 onClick={() => carDuo.paint(i, item)}
-                className="flex w-fit cursor-pointer items-center gap-[0.875rem] rounded-full border border-transparent py-[6px] pl-[6px] pr-[1.125rem] text-[length:0.8125rem] font-medium text-muted-foreground transition-colors duration-300 hover:text-foreground aria-pressed:border-border aria-pressed:bg-card/62 aria-pressed:text-foreground"
+                className="flex w-fit cursor-pointer items-center gap-[0.875rem] rounded-full border border-transparent py-[6px] pl-[6px] pr-[1.125rem] text-[length:0.8125rem] font-medium text-[#0c0c0c] transition-colors duration-300 hover:text-[#E11D2A] aria-pressed:border-[#E11D2A] aria-pressed:bg-[#E11D2A]/10 aria-pressed:text-[#E11D2A] aria-pressed:font-bold"
               >
                 <div
                   aria-hidden="true"
-                  className="size-[28px] shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.14),0_2px_6px_rgb(0_0_0/0.12)]"
-                  style={{ background: item.carbon ? CARBON : `radial-gradient(circle at 35% 30%, color-mix(in srgb, white 60%, transparent), ${item.color} 50%)` }}
+                  className={cn(
+                    "size-[28px] shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgba(0,0,0,0.18),0_2px_6px_rgba(0,0,0,0.15)] transition-all duration-300",
+                    active === i && "ring-2 ring-[#E11D2A] ring-offset-1"
+                  )}
+                  style={{ background: SPHERE_BACKGROUNDS[i % SPHERE_BACKGROUNDS.length] }}
                 />
                 <p className="whitespace-nowrap leading-none">{item.name}</p>
               </button>

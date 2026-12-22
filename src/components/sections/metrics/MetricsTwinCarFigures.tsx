@@ -71,19 +71,19 @@ export default function MetricsTwinCarFigures({
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[46vh] bg-[linear-gradient(transparent,color-mix(in_srgb,var(--background)_82%,transparent)_40%,color-mix(in_srgb,var(--background)_82%,transparent)_62%,transparent)] [mask-image:linear-gradient(90deg,transparent,black_18%,black_82%,transparent)]" />
         <div className="absolute inset-x-0 top-[15vh]">
           <motion.div {...rise(0)} className="mx-auto flex w-[var(--container)] items-center gap-[0.625rem]">
-            <div aria-hidden="true" className="size-[6px] shrink-0 rounded-full bg-accent transition-colors duration-500" />
-            <p className="text-[length:var(--text-label)] font-medium leading-[normal] tracking-[0.01em] text-foreground">{label}</p>
+            <div aria-hidden="true" className="size-[6px] shrink-0 rounded-full bg-[#E11D2A] transition-colors duration-500" />
+            <p className="text-[length:var(--text-label)] font-medium leading-[normal] tracking-[0.01em] text-[#0c0c0c]">{label}</p>
           </motion.div>
         </div>
         <div className="relative mx-auto w-[var(--container)]">
           <div ref={row} className="grid w-full grid-cols-3 gap-y-[0.875rem] border-t border-border lg:grid-cols-5 lg:gap-y-[1.5rem]">
             {items.map((item, i) => (
               <motion.div key={i} {...rise(0)} className="min-w-0 pr-[1.125rem] pt-[1.5rem] [&:nth-child(n+4)]:hidden lg:[&:nth-child(n+4)]:block">
-                <div className="flex items-start text-[length:var(--text-stat)] font-light leading-none tracking-[-0.045em] text-foreground [font-family:var(--font-heading)]">
+                <div className="flex items-start text-[length:var(--text-stat)] font-light leading-none tracking-[-0.045em] text-[#E11D2A] [font-family:var(--font-heading)]">
                   <Count values={item.values} decimals={item.decimals} car={car} active={seen} />
-                  {item.suffix && <p className="ml-[0.5rem] whitespace-nowrap text-[length:var(--text-label)] font-medium tracking-normal text-muted-foreground [font-family:var(--font-body)] [font-stretch:100%] [font-weight:500]">{item.suffix}</p>}
+                  {item.suffix && <p className="ml-[0.5rem] whitespace-nowrap text-[length:var(--text-label)] font-medium tracking-normal text-[#E11D2A] [font-family:var(--font-body)] [font-stretch:100%] [font-weight:500]">{item.suffix}</p>}
                 </div>
-                <p className="mt-[0.75rem] text-[length:var(--text-label)] leading-[1.3] text-muted-foreground">{item.label}</p>
+                <p className="mt-[0.75rem] text-[length:var(--text-label)] leading-[1.3] text-[#0c0c0c] font-medium">{item.label}</p>
               </motion.div>
             ))}
           </div>

@@ -3,25 +3,25 @@ import NavbarStudioWordmark from "@/components/navbars/NavbarStudioWordmark";
 
 export default function Layout() {
   return (
-    <div className="relative isolate min-h-svh flex flex-col text-foreground">
+    <div className="relative isolate min-h-svh flex flex-col text-[#0c0c0c]">
       <header data-webild-section="Header">
         <NavbarStudioWordmark
           brand="XO"
           brandMark=""
-          brandEnd="PPF"
+          brandEnd="CAR DETAILS"
           href="/#hero"
         />
       </header>
       <main className="flex-grow">
         <Outlet />
       </main>
-      <footer data-webild-section="Footer" className="border-t border-border/40 bg-card py-8 text-center text-xs text-muted-foreground font-mono">
+      <footer data-webild-section="Footer" className="border-t border-border/40 bg-card py-8 text-center text-xs text-[#0c0c0c] font-mono">
         <div className="w-[var(--container)] mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p>© XO PPF · Multi-layer paint protection film · Up to 15-year warranty · <a href="mailto:info@xocar.com" className="text-foreground hover:text-accent transition-colors">info@xocar.com</a></p>
+          <p>© <span className="font-bold">X<span className="text-[#E11D2A]">O</span> CAR DETAILS</span> · Multi-layer paint protection film · Up to 15-year warranty · <a href="mailto:info@xocar.com" className="text-[#E11D2A] hover:underline transition-colors font-semibold">info@xocar.com</a></p>
           <div className="flex items-center gap-6">
-            <a href="/#hero" className="hover:text-foreground transition-colors">Home</a>
-            <a href="/network" className="hover:text-foreground transition-colors">Global Network</a>
-            <a href="mailto:info@xocar.com" className="hover:text-foreground transition-colors">Contact</a>
+            <a href="/#hero" className="text-[#0c0c0c] hover:text-[#E11D2A] transition-colors font-medium">Home</a>
+            <a href="/network" className="text-[#0c0c0c] hover:text-[#E11D2A] transition-colors font-medium">Global Network</a>
+            <a href="mailto:info@xocar.com" className="text-[#0c0c0c] hover:text-[#E11D2A] transition-colors font-medium">Contact</a>
           </div>
         </div>
       </footer>

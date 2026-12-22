@@ -73,7 +73,7 @@ export default function HomePage() {
       />
 
       <LoaderStudioWarmup
-        label="Loading XO PPF Experience"
+        label="Loading XO CAR DETAILS Experience"
         errorLabel="Could not load the vehicle"
       />
 

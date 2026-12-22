@@ -42,13 +42,23 @@ export default function CtaTwinCarSwap({
         <div className="mx-auto w-[var(--container)]">
           {copy?.label && (
             <motion.div {...rise(0)} className="flex items-center gap-[0.625rem]">
-              <div aria-hidden="true" className="size-[6px] shrink-0 rounded-full bg-accent transition-colors duration-500" />
-              <p className="text-[length:var(--text-label)] font-medium leading-[normal] tracking-[0.01em] text-foreground">{copy.label}</p>
+              <div aria-hidden="true" className="size-[6px] shrink-0 rounded-full bg-[#E11D2A] transition-colors duration-500" />
+              <p className="text-[length:var(--text-label)] font-medium leading-[normal] tracking-[0.01em] text-[#0c0c0c]">
+                X<span className="text-[#E11D2A]">O</span> Paint Protection Film
+              </p>
             </motion.div>
           )}
-          <motion.h2 {...rise(0)} className="mb-[1.625rem] mt-[1.375rem] text-[length:var(--text-closing)] text-foreground">
-            <div className="block">{copy?.title}</div>
-            {copy?.titleMuted && <div className="block text-[color:var(--muted-heading)]">{copy.titleMuted}</div>}
+          <motion.h2 {...rise(0)} className="mb-[1.625rem] mt-[1.375rem] text-[length:var(--text-closing)] text-[#0c0c0c]">
+            <div className="block text-[#0c0c0c]">{copy?.title}</div>
+            {copy?.titleMuted && (
+              <div className="block text-[#E11D2A]">
+                {copy.titleMuted === "by XO." ? (
+                  <>by <span className="text-[#0c0c0c]">X</span><span className="text-[#E11D2A]">O.</span></>
+                ) : (
+                  copy.titleMuted
+                )}
+              </div>
+            )}
           </motion.h2>
           <motion.div {...rise(0)} className="flex flex-col items-start gap-[0.75rem] lg:flex-row lg:items-center">
             <button type="button" onClick={() => carDuo.pick((car + 1) % Math.max(1, cars.length))} className="btn-primary">

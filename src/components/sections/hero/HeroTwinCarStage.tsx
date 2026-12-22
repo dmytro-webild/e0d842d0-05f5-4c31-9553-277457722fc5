@@ -39,7 +39,7 @@ export default function HeroTwinCarStage({
       <div data-car-pose="heroOut" aria-hidden="true" className="pointer-events-none absolute left-0 top-[90%] size-px" />
       <div className="sticky top-0 flex h-svh items-end pb-[9vh]">
         <div className="mx-auto flex w-[var(--container)] flex-col items-start gap-[1.375rem] lg:flex-row lg:items-end lg:justify-between lg:gap-[1.875rem]">
-          <h1 className="text-[length:var(--text-display)] text-foreground">
+          <h1 className="text-[length:var(--text-display)] text-[#0c0c0c]">
             <div className="block overflow-hidden pb-[0.04em]">
               <motion.div initial={reduce ? false : { y: "105%" }} animate={{ y: shown ? "0%" : "105%" }} transition={{ duration: 1.3, ease: EASE }} className="block">
                 {copy?.title}
@@ -47,14 +47,18 @@ export default function HeroTwinCarStage({
             </div>
             {copy?.titleMuted && (
               <div className="block overflow-hidden pb-[0.04em]">
-                <motion.div initial={reduce ? false : { y: "105%" }} animate={{ y: shown ? "0%" : "105%" }} transition={{ duration: 1.3, ease: EASE, delay: 0.12 }} className="block text-[color:var(--muted-heading)]">
+                <motion.div initial={reduce ? false : { y: "105%" }} animate={{ y: shown ? "0%" : "105%" }} transition={{ duration: 1.3, ease: EASE, delay: 0.12 }} className="block text-[#E11D2A]">
                   {copy.titleMuted}
                 </motion.div>
               </div>
             )}
           </h1>
           <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: shown ? 1 : 0 }} transition={{ duration: 1.2, ease: SOFT }} className="grid justify-items-start gap-[1.375rem] lg:justify-items-end lg:text-right">
-            {copy?.description && <p className="max-w-[18.125rem] text-[length:var(--text-small)] leading-[1.6] text-muted-foreground">{copy.description}</p>}
+            {copy?.description && (
+              <p className="max-w-[18.125rem] text-[length:var(--text-small)] leading-[1.6] text-[#0c0c0c]">
+                Multi-layer TPU paint protection film, made in X<span className="text-[#E11D2A]">O</span> factories with premium raw materials and a warranty of up to 15 years.
+              </p>
+            )}
             <div className="flex flex-wrap items-center gap-3">
               {primaryButton && (
                 <a
@@ -83,8 +87,8 @@ export default function HeroTwinCarStage({
           </motion.div>
         </div>
         <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: shown ? 1 : 0 }} transition={{ duration: 1.2, ease: SOFT }} className="absolute bottom-[calc(3vh+4.875rem)] left-1/2 hidden -translate-x-1/2 justify-items-center gap-[0.625rem] lg:grid">
-          <div aria-hidden="true" className="h-[2.5rem] w-px origin-top bg-gradient-to-b from-foreground to-transparent motion-safe:animate-[car-cue_2s_infinite]" />
-          <p className="text-[length:0.6875rem] leading-none text-muted-foreground">{scrollLabel}</p>
+          <div aria-hidden="true" className="h-[2.5rem] w-px origin-top bg-gradient-to-b from-[#0c0c0c] to-transparent motion-safe:animate-[car-cue_2s_infinite]" />
+          <p className="text-[length:0.6875rem] leading-none text-[#0c0c0c]">{scrollLabel}</p>
         </motion.div>
       </div>
     </section>

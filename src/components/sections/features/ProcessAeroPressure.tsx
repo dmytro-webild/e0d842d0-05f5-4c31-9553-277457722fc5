@@ -68,43 +68,43 @@ export default function ProcessAeroPressure({
       <div className="sticky top-0 h-svh">
         <div className="relative mx-auto h-full w-[var(--container)] pt-[12vh] lg:pt-[16vh]">
           <motion.div {...rise(0)} className="flex items-center gap-[0.625rem]">
-            <div aria-hidden="true" className="size-[6px] shrink-0 rounded-full bg-accent transition-colors duration-500" />
-            <p className="text-[length:var(--text-label)] font-medium leading-[normal] tracking-[0.01em] text-foreground">{label}</p>
+            <div aria-hidden="true" className="size-[6px] shrink-0 rounded-full bg-[#E11D2A] transition-colors duration-500" />
+            <p className="text-[length:var(--text-label)] font-medium leading-[normal] tracking-[0.01em] text-[#0c0c0c]">{label}</p>
           </motion.div>
-          <motion.h2 {...rise(0)} className="mb-[1.625rem] mt-[1.375rem] text-[length:var(--text-h1)] text-foreground">
-            <div className="block">{title}</div>
+          <motion.h2 {...rise(0)} className="mb-[1.625rem] mt-[1.375rem] text-[length:var(--text-h1)] text-[#0c0c0c]">
+            <div className="block text-[#0c0c0c]">{title}</div>
             <div className="block">
-              {titleEnd && <div className="inline">{titleEnd}</div>} {titleMuted &&<div className="inline text-[color:var(--muted-heading)]">{titleMuted}</div>}
+              {titleEnd && <div className="inline text-[#0c0c0c]">{titleEnd}</div>} {titleMuted &&<div className="inline text-[#E11D2A]">{titleMuted}</div>}
             </div>
           </motion.h2>
           {items.length > 0 && (
             <motion.ol {...rise(0)} className="kit-card mt-[2.125rem] hidden max-w-[23.75rem] gap-[1rem] px-[1.375rem] py-[1.25rem] lg:grid">
               {items.map((item, i) => (
-                <li key={i} data-car-step={i} className="border-l border-border pl-[1.125rem] text-[length:var(--text-small)] leading-[1.6] text-muted-foreground transition-colors duration-[400ms] data-[on]:border-foreground data-[on]:text-foreground">
-                  <p className="mb-[2px] text-[length:0.8125rem] font-medium text-foreground">{item.title}</p>
-                  <p>{item.description}</p>
+                <li key={i} data-car-step={i} className="border-l border-border pl-[1.125rem] text-[length:var(--text-small)] leading-[1.6] text-[#0c0c0c] transition-colors duration-[400ms] data-[on]:border-[#E11D2A] data-[on]:text-[#E11D2A]">
+                  <p className="mb-[2px] text-[length:0.8125rem] font-medium">{item.title}</p>
+                  <p className="text-[#0c0c0c]">{item.description}</p>
                 </li>
               ))}
             </motion.ol>
           )}
           <motion.div {...rise(0)} className="kit-card absolute inset-x-0 bottom-[6vh] px-[1.125rem] py-[1rem] lg:bottom-[10vh] lg:left-auto lg:right-0 lg:w-[17.5rem] lg:px-[1.375rem] lg:py-[1.25rem]">
             <div className="flex items-center gap-[0.625rem]">
-              <div aria-hidden="true" className="size-[6px] shrink-0 rounded-full bg-accent transition-colors duration-500" />
-              <p className="text-[length:var(--text-label)] font-medium leading-[normal] tracking-[0.01em] text-foreground">{legendLabel}</p>
+              <div aria-hidden="true" className="size-[6px] shrink-0 rounded-full bg-[#E11D2A] transition-colors duration-500" />
+              <p className="text-[length:var(--text-label)] font-medium leading-[normal] tracking-[0.01em] text-[#0c0c0c]">{legendLabel}</p>
             </div>
             <div aria-hidden="true" className="mb-[0.5rem] mt-[1rem] h-[4px] rounded-full bg-[linear-gradient(90deg,color-mix(in_srgb,var(--foreground)_85%,var(--background)),color-mix(in_srgb,var(--foreground)_10%,var(--background))_50%,var(--pressure))]" />
-            <div className="flex justify-between gap-[1rem] text-[length:0.6875rem] text-muted-foreground">
+            <div className="flex justify-between gap-[1rem] text-[length:0.6875rem] text-[#0c0c0c] font-medium">
               <p>{lowLabel}</p>
               <p>{highLabel}</p>
             </div>
             <div className="mt-[1.25rem] flex gap-[1.875rem]">
               <div className="text-[length:var(--text-body)]">
-                <p data-car-readout="speed" className="text-[length:1.875rem] font-light leading-[normal] tracking-[-0.04em] text-foreground tabular-nums [font-family:var(--font-heading)]">0</p>
-                <p className="inline text-[length:0.6875rem] text-muted-foreground">{speedLabel}</p>
+                <p data-car-readout="speed" className="text-[length:1.875rem] font-light leading-[normal] tracking-[-0.04em] text-[#E11D2A] tabular-nums [font-family:var(--font-heading)]">0</p>
+                <p className="inline text-[length:0.6875rem] text-[#0c0c0c] font-medium">{speedLabel}</p>
               </div>
               <div className="text-[length:var(--text-body)]">
-                <p data-car-readout="downforce" className="text-[length:1.875rem] font-light leading-[normal] tracking-[-0.04em] text-foreground tabular-nums [font-family:var(--font-heading)]">0</p>
-                <p className="inline text-[length:0.6875rem] text-muted-foreground">{forceLabel}</p>
+                <p data-car-readout="downforce" className="text-[length:1.875rem] font-light leading-[normal] tracking-[-0.04em] text-[#E11D2A] tabular-nums [font-family:var(--font-heading)]">0</p>
+                <p className="inline text-[length:0.6875rem] text-[#0c0c0c] font-medium">{forceLabel}</p>
               </div>
             </div>
           </motion.div>
