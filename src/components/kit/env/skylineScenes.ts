@@ -261,7 +261,7 @@ const farShore = (R: () => number, y: number, shore: number, depth: number, core
 function waterfront(xs: number): Layout {
   const y = -7.9;
   const R = S.rng(11);
-  const field = farShore(R, y, -330, PPF, 0.42 * xs, 0.4, 22, [
+  const field = farShore(R, y, -330, 200, 0.42 * xs, 0.4, 22, [
     [0.4 * xs, 380, 46],
     [0.56 * xs, 410, 34],
   ]);

@@ -94,7 +94,7 @@ const MakroTitle = ({ text = "Design that ships", highlight, tag = "h2", classNa
                     }
                   : {
                       backgroundImage: reduce ? undefined : SWEEP,
-                      backgroundSize: "PPF% 100%",
+                      backgroundSize: "200% 100%",
                       backgroundPosition: shown ? "0% 0%" : "100% 0%",
                       WebkitBackgroundClip: reduce ? undefined : "text",
                       backgroundClip: reduce ? undefined : "text",

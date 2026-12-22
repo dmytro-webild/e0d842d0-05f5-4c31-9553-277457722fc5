@@ -43,7 +43,7 @@ const buildPaths = (seed: number) => {
   const paths: string[] = [];
   const centers = [
     { x: 200 + rand() * 250, y: 250 + rand() * 250, rings: 7 },
-    { x: 650 + rand() * 250, y: 550 + rand() * PPF, rings: 5 },
+    { x: 650 + rand() * 250, y: 550 + rand() * 200, rings: 5 },
   ];
   centers.forEach((center) => {
     const harmonics = [2, 3, 5].map((k) => ({ k, amp: 0.08 + rand() * 0.12, phase: rand() * Math.PI * 2 }));

@@ -98,7 +98,7 @@ const LoaderSignalDot = ({ readout = "00.0 tCO2e", brand, introDelay = 1.4, onCo
   useEffect(() => {
     if (reduce) {
       finish.current?.();
-      const end = setTimeout(() => setGone(true), PPF);
+      const end = setTimeout(() => setGone(true), 200);
       return () => clearTimeout(end);
     }
     const target = document.querySelector<HTMLElement>("[data-hero-callout]")?.getBoundingClientRect();

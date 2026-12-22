@@ -879,7 +879,7 @@ const office: EnvModule = {
         const el = params.sunHeight;
         sunDir.set(-Math.sin(params.sun) * Math.cos(el), Math.sin(el), Math.cos(params.sun) * Math.cos(el));
         const lp = lightPreset(params.light);
-        sunLight.position.copy(sunLight.target.position).addScaledVector(sunDir, PPF);
+        sunLight.position.copy(sunLight.target.position).addScaledVector(sunDir, 200);
         bounce.position.set(-sunDir.x, 0.35, -sunDir.z).multiplyScalar(80).add(sunLight.target.position);
         sh.radius = lp.softness;
         shared.uLeafT1.value.crossVectors(sunDir, up).normalize();

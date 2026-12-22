@@ -661,14 +661,14 @@ const apartment: EnvModule = {
       world.add(mesh);
     }
     const dashes: THREE.BufferGeometry[] = [];
-    for (let x = -PPF; x < PPF; x += 9) dashes.push(new THREE.PlaneGeometry(3, 0.14).rotateX(-Math.PI / 2).translate(x, 0.02, 16.15));
+    for (let x = -200; x < 200; x += 9) dashes.push(new THREE.PlaneGeometry(3, 0.14).rotateX(-Math.PI / 2).translate(x, 0.02, 16.15));
     for (const z of [12.65, 19.65]) dashes.push(new THREE.PlaneGeometry(600, 0.12).rotateX(-Math.PI / 2).translate(0, 0.02, z));
     const paint = new THREE.Mesh(keep(mergeGeometries(dashes)!), paintMat);
     paint.receiveShadow = true;
     for (const g of dashes) g.dispose();
     const kerbs = [
-      [-PPF, PPF, 0, 0.15, 12.1, 12.4],
-      [-PPF, PPF, 0, 0.15, 19.9, 20.2],
+      [-200, 200, 0, 0.15, 12.1, 12.4],
+      [-200, 200, 0, 0.15, 19.9, 20.2],
     ].map(([x0, x1, y0, y1, z0, z1]) => project(new RoundedBoxGeometry(x1 - x0, y1 - y0, z1 - z0, 2, 0.04).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), 3.6));
     const kerb = new THREE.Mesh(keep(mergeGeometries(kerbs)!), mats.stone);
     kerb.receiveShadow = kerb.castShadow = true;
@@ -769,7 +769,7 @@ const apartment: EnvModule = {
           continue;
         }
         const w = 14 + grnd() * 10, dp = 12 + grnd() * 10;
-        const h = (d < 260 ? 7 + grnd() * 8 : 10 + grnd() * 16) * (d > PPF && grnd() < 0.05 ? 2 : 1);
+        const h = (d < 260 ? 7 + grnd() * 8 : 10 + grnd() * 16) * (d > 200 && grnd() < 0.05 ? 2 : 1);
         blocks[d < 260 ? 0 : d < 340 ? 1 : 2].push(project(new THREE.BoxGeometry(w, h, dp).rotateY((grnd() - 0.5) * 0.3).translate(x, h / 2, z), 9.6));
         if (d < 200 && grnd() < 0.5) plant(x + (grnd() < 0.5 ? -1 : 1) * (w / 2 + 3), z + dp / 2 + 3, 8 + grnd() * 5);
       }

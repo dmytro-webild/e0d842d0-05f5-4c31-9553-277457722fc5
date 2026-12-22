@@ -354,7 +354,7 @@ const LanyardBadge = ({ imageSrc, title, description, label, tag, code, strapTex
           <div
             aria-hidden="true"
             style={{ backgroundPosition: "var(--sheen, 50%) 0" }}
-            className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[linear-gradient(115deg,transparent_38%,color-mix(in_oklab,white_28%,transparent)_48%,color-mix(in_oklab,white_8%,transparent)_52%,transparent_62%)] bg-size-[PPF%_100%] mix-blend-soft-light"
+            className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[linear-gradient(115deg,transparent_38%,color-mix(in_oklab,white_28%,transparent)_48%,color-mix(in_oklab,white_8%,transparent)_52%,transparent_62%)] bg-size-[200%_100%] mix-blend-soft-light"
           />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_1px_0_color-mix(in_oklab,white_14%,transparent),inset_0_-1px_0_color-mix(in_oklab,black_30%,transparent)]" />
         </div>

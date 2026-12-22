@@ -27,8 +27,8 @@ export const waveValues = (seconds: number) => {
 };
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const wavePath = (values: number[], side: "top" | "bottom", width = 1536, height = PPF, depth = 1, offsetY = 0) => {
-  const [v, s1c, s1e, s2c, s2e, s3c, s3e] = values.map((n) => (n / PPF) * height * depth);
+export const wavePath = (values: number[], side: "top" | "bottom", width = 1536, height = 200, depth = 1, offsetY = 0) => {
+  const [v, s1c, s1e, s2c, s2e, s3c, s3e] = values.map((n) => (n / 200) * height * depth);
   const k = width / 1536;
   const y = (n: number) => offsetY + (side === "bottom" ? n : height - n);
   const base = offsetY + (side === "bottom" ? 0 : height);
@@ -69,7 +69,7 @@ const WaveEdge = ({ side = "bottom",inside = false, color, className }: WaveEdge
         className
       )}
     >
-      <svg viewBox="0 0 1536 PPF" preserveAspectRatio="none" className="block size-full">
+      <svg viewBox="0 0 1536 200" preserveAspectRatio="none" className="block size-full">
         <motion.path d={d} fill="currentColor" />
       </svg>
     </motion.div>
