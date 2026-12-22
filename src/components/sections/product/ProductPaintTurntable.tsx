@@ -18,31 +18,19 @@ type ProductPaintTurntableProps = {
 const EASE: [number, number, number, number] = [0.2, 0.7, 0.2, 1];
 const CARBON = "radial-gradient(circle at 35% 30%, color-mix(in srgb, white 33%, transparent), transparent 55%), repeating-conic-gradient(color-mix(in srgb, var(--foreground) 82%, white) 0 25%, var(--foreground) 0 50%) 0 0 / 6px 6px";
 
+const FINISH_ITEMS: Swatch[] = [
+  { name: "Gloss PPF — High clarity & shine", color: "rgb(200, 205, 210)", metalness: 0.9, roughness: 0.08 },
+  { name: "Satin Matte PPF — Silky touch finish", color: "rgb(180, 185, 190)", metalness: 0.3, roughness: 0.55 },
+  { name: "Matte PPF — Up to 90% matte protection", color: "rgb(160, 165, 170)", metalness: 0.1, roughness: 0.88 },
+];
+
 export default function ProductPaintTurntable({
-  label = "Colour",
-  title = "Pick its",
-  titleMuted = "skin",
+  label = "Finishes",
+  title = "Three finishes.",
+  titleMuted = "One quality.",
   cars = [
-    {
-      items: [
-        { name: "GT Silver", color: "rgb(166, 171, 175)", metalness: 0.8, roughness: 0.28 },
-        { name: "Guards Red", color: "rgb(192, 18, 28)", metalness: 0.35, roughness: 0.3 },
-        { name: "Gentian Blue", color: "rgb(29, 53, 102)", metalness: 0.55, roughness: 0.3 },
-        { name: "Chalk", color: "rgb(208, 204, 195)", metalness: 0.15, roughness: 0.36 },
-        { name: "Jet Black", color: "rgb(12, 13, 15)", metalness: 0.6, roughness: 0.26 },
-        { name: "Carbon", color: "rgb(20, 21, 23)", metalness: 0.3, roughness: 0.3, carbon: true },
-      ],
-    },
-    {
-      items: [
-        { name: "Liquid Metal Silver", color: "rgb(179, 184, 188)", metalness: 0.9, roughness: 0.22 },
-        { name: "Acid Green", color: "rgb(169, 214, 31)", metalness: 0.3, roughness: 0.3 },
-        { name: "Guards Red", color: "rgb(192, 18, 28)", metalness: 0.35, roughness: 0.3 },
-        { name: "Arrow Blue", color: "rgb(42, 99, 201)", metalness: 0.5, roughness: 0.3 },
-        { name: "Black", color: "rgb(12, 13, 15)", metalness: 0.6, roughness: 0.26 },
-        { name: "Carbon", color: "rgb(20, 21, 23)", metalness: 0.3, roughness: 0.3, carbon: true },
-      ],
-    },
+    { items: FINISH_ITEMS },
+    { items: FINISH_ITEMS },
   ],
   className,
 }: ProductPaintTurntableProps) {

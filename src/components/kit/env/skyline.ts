@@ -61,7 +61,7 @@ float density(vec3 p, bool detail, out float h){
   vec3 q = p + vec3(uTime * .45, 0., uTime * .12);
   float cov = texture(uNoise, vec3(q.xz * .006 + vec2(.41, .23), .37)).r;
   float z = -p.z;
-  cov = clamp((cov - .45) * .5 + .7 + uCover + side * .25 + smoothstep(46., 22., z) * .2 * smoothstep(.55, .1, abs(an)) - smoothstep(60., 200., z) * .22, 0., 1.) * smoothstep(300., 150., z);
+  cov = clamp((cov - .45) * .5 + .7 + uCover + side * .25 + smoothstep(46., 22., z) * .2 * smoothstep(.55, .1, abs(an)) - smoothstep(60., 200., z) * .22, 0., 1.) * smoothstep(PPF., 150., z);
   float heap = texture(uNoise, vec3(q.xz * .028, .61)).r;
   float top = (.3 + .5 * cov + (heap - .5) * .55) * .8125 + side * .2;
   float prof = smoothstep(top, top - .22, h);

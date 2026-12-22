@@ -19,15 +19,16 @@ type NavbarStudioWordmarkProps = {
 };
 
 const DEFAULT_NAV_ITEMS: NavItem[] = [
-  { label: "Models", href: "/#features" },
-  { label: "Performance", href: "/#metrics" },
+  { label: "Technology", href: "/#process" },
+  { label: "Finishes", href: "/#product" },
+  { label: "Quality", href: "/#about" },
   { label: "Global Network", href: "/network" },
 ];
 
 const NavbarStudioWordmark = ({
-  brand = "TWO",
-  brandMark = "/",
-  brandEnd = "300",
+  brand = "XO",
+  brandMark = "",
+  brandEnd = "PPF",
   href = "/#hero",
   navItems = DEFAULT_NAV_ITEMS,
   alwaysVisible,
@@ -49,11 +50,13 @@ const NavbarStudioWordmark = ({
       <div className="flex items-center justify-between px-[var(--gutter)] py-[1.25rem]">
         <a
           href={href}
-          className="block text-[length:var(--text-wordmark)] font-normal leading-[normal] tracking-[-0.01em] text-foreground [font-family:var(--font-heading)] [font-stretch:125%]"
+          className="flex items-center gap-1.5 text-[length:var(--text-wordmark)] font-semibold leading-[normal] tracking-[0.02em] text-foreground [font-family:var(--font-heading)]"
         >
-          <p className="inline">{brand}</p>
-          <p className="inline text-[color:var(--muted-heading)]">{brandMark}</p>
-          <p className="inline">{brandEnd}</p>
+          <span className="text-xl font-bold tracking-tighter">
+            {brand.charAt(0)}<span className="text-[#E11D2A]">{brand.slice(1) || "O"}</span>
+          </span>
+          {brandMark && <span className="text-muted-foreground">{brandMark}</span>}
+          {brandEnd && <span className="text-xs font-mono uppercase text-muted-foreground tracking-widest pl-0.5">{brandEnd}</span>}
         </a>
 
         {navItems && navItems.length > 0 && (

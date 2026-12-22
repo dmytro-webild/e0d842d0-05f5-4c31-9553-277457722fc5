@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { carDuo, useCarDuo } from "@/components/kit/carDuo";
+import { useCarDuo } from "@/components/kit/carDuo";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -23,22 +23,22 @@ type FeaturesTwinCompareProps = {
 const EASE: [number, number, number, number] = [0.2, 0.7, 0.2, 1];
 
 export default function FeaturesTwinCompare({
-  label = "Versus",
-  title = "Two ways",
-  titleEnd = "to",
-  titleMuted = "300",
-  description = "One is the everyday weapon, refined over sixty years. The other is a hybrid hypercar built in a run of 918. Switch between them; the whole page follows.",
-  columns = ["911 Turbo S", "918 Spyder"],
+  label = "Specifications",
+  title = "Three finishes.",
+  titleEnd = "One",
+  titleMuted = "quality.",
+  description = "Same raw materials, technology and core structure in every XO film. Only finish and thickness change.",
+  columns = ["7.5 MIL Film", "10 MIL Film"],
   rows = [
-    { label: "Engine", values: ["Twin-turbo flat-six", "V8 + two e-motors"] },
-    { label: "Power", values: ["650 PS", "887 PS"] },
-    { label: "Torque", values: ["800 Nm", "1,280 Nm"] },
-    { label: "0–100 km/h", values: ["2.7 s", "2.6 s"] },
-    { label: "Top speed", values: ["330 km/h", "345 km/h"] },
-    { label: "Layout", values: ["Rear engine, AWD", "Mid engine, AWD"] },
-    { label: "Built", values: ["In series", "918 units"] },
+    { label: "Protection Level", values: ["Advanced protection, high flexibility", "Thicker, higher impact protection"] },
+    { label: "Thickness Spec", values: ["7.5 MIL (190 microns)", "10 MIL (254 microns)"] },
+    { label: "Core Structure", values: ["7-Layer TPU Stack", "7-Layer TPU Stack"] },
+    { label: "Top Coat", values: ["Nano Ceramic Self-Healing", "Nano Ceramic Self-Healing"] },
+    { label: "Finishes Available", values: ["Gloss / Satin Matte / Matte", "Gloss / Satin Matte / Matte"] },
+    { label: "Adhesive", values: ["German Ultra-Clear", "German Ultra-Clear"] },
+    { label: "Warranty", values: ["Up to 15 Years", "Up to 15 Years"] },
   ],
-  buttonText = "Switch car",
+  buttonText = "Find a dealer",
   className,
 }: FeaturesTwinCompareProps) {
   const reduce = useReducedMotion();
@@ -91,10 +91,10 @@ export default function FeaturesTwinCompare({
           })}
         </motion.div>
         <motion.div {...rise(0.1)} className="mt-[2.75rem] flex justify-center">
-          <button type="button" onClick={() => carDuo.pick((car + 1) % Math.max(1, columns.length))} className="btn-primary">
+          <a href="/network" className="btn-primary">
             <p className="btn-label">{buttonText}</p>
             <div className="btn-arrow" aria-hidden="true" />
-          </button>
+          </a>
         </motion.div>
       </div>
     </section>

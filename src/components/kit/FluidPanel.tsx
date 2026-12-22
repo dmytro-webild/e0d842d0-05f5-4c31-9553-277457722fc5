@@ -112,7 +112,7 @@ const engine = () => {
         uTime: { value: 0 },
         uSeed: { value: 0 },
         uLift: { value: 0 },
-        uCss: { value: new THREE.Vector2(400, 300) },
+        uCss: { value: new THREE.Vector2(400, PPF) },
         uDeep: { value: new THREE.Vector3() },
         uMid: { value: new THREE.Vector3() },
         uHigh: { value: new THREE.Vector3() },

@@ -31,7 +31,7 @@ export default function GlobalNetworkHero() {
             transition={{ duration: 1, ease: EASE, delay: 0.1 }}
             className="text-[length:var(--text-display)] font-heading leading-tight text-foreground tracking-tight"
           >
-            Worldwide Expansion
+            Wherever you drive, XO is there.
           </motion.h1>
 
           <motion.p
@@ -40,11 +40,11 @@ export default function GlobalNetworkHero() {
             transition={{ duration: 1, ease: EASE, delay: 0.2 }}
             className="text-[length:var(--text-body,1.125rem)] text-muted-foreground leading-relaxed max-w-2xl"
           >
-            Establishing our official engineering hubs, experience centers, and service networks for high-performance automotive clients globally.
+            XO manufactures paint protection film in its own factories and distributes to authorized dealers and installation partners worldwide.
           </motion.p>
         </div>
 
-        {/* Main Content: Globe Visual & Card Layout */}
+        {/* Main Content: Globe Visual & Locations Card Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Globe Visual Container */}
           <motion.div
@@ -81,11 +81,11 @@ export default function GlobalNetworkHero() {
             transition={{ duration: 1.2, ease: EASE, delay: 0.3 }}
             className="lg:col-span-5 flex flex-col gap-6"
           >
-            <div className="card bg-card border border-border rounded-[var(--radius-card,1.5rem)] p-8 md:p-10 shadow-lg relative overflow-hidden flex flex-col justify-between min-h-[420px]">
+            <div className="card bg-card border border-border rounded-[var(--radius-card,1.5rem)] p-8 md:p-10 shadow-lg relative overflow-hidden flex flex-col justify-between min-h-[380px]">
               <div className="flex flex-col gap-4">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary text-secondary-foreground font-mono text-xs uppercase tracking-wider w-fit border border-border/60">
                   <span className="size-2 rounded-full bg-accent" />
-                  Expansion Phase
+                  Global Distribution
                 </div>
 
                 <h3 className="text-2xl md:text-3xl font-heading text-foreground tracking-tight">
@@ -93,67 +93,19 @@ export default function GlobalNetworkHero() {
                 </h3>
 
                 <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                  Our network of luxury showrooms, technical service points, and track facilities is currently being finalized. Check back soon for confirmed venue details and regional launch schedules.
+                  Our network of authorized installation centers, regional distributors, and experience hubs is currently being finalized. Check back soon for local dealer listings.
                 </p>
               </div>
 
-              {/* Inquiry & Notification Form */}
+              {/* Action Button: Become an XO dealer */}
               <div className="mt-8 pt-6 border-t border-border/60 flex flex-col gap-4">
-                <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                  Get notified when regional hubs launch:
-                </p>
-
-                <form onSubmit={form.onSubmit} className="flex flex-col gap-3">
-                  {form.honeypot}
-                  
-                  <div className="flex flex-col gap-2">
-                    <input
-                      type="email"
-                      name="email"
-                      required
-                      placeholder="Enter your email address"
-                      className="w-full h-11 px-4 rounded-full bg-background border border-border text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-accent transition-colors"
-                    />
-                  </div>
-
-                  <div className="flex flex-col gap-2">
-                    <select
-                      name="region"
-                      required
-                      defaultValue=""
-                      className="w-full h-11 px-4 rounded-full bg-background border border-border text-foreground text-sm focus:outline-none focus:border-accent transition-colors cursor-pointer"
-                    >
-                      <option value="" disabled>Select your region</option>
-                      <option value="europe">Europe</option>
-                      <option value="north-america">North America</option>
-                      <option value="asia-pacific">Asia Pacific</option>
-                      <option value="middle-east">Middle East</option>
-                      <option value="latin-america">Latin America</option>
-                    </select>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={form.sending}
-                    className="btn-primary mt-1 w-full justify-center h-11 rounded-full text-sm font-medium"
-                  >
-                    <span className="btn-label">
-                      {form.sending ? "Submitting..." : "Request Launch Notification"}
-                    </span>
-                    <div className="btn-arrow" aria-hidden="true" />
-                  </button>
-
-                  {form.sent && (
-                    <p className="text-xs text-emerald-600 font-mono mt-1">
-                      ✓ Thank you. We will notify you when regional locations open.
-                    </p>
-                  )}
-                  {form.failed && (
-                    <p className="text-xs text-rose-500 font-mono mt-1">
-                      Unable to send request. Please try again.
-                    </p>
-                  )}
-                </form>
+                <a
+                  href="#contact"
+                  className="btn-primary w-full justify-center h-12 rounded-full text-sm font-medium"
+                >
+                  <span className="btn-label">Become an XO dealer</span>
+                  <div className="btn-arrow" aria-hidden="true" />
+                </a>
               </div>
             </div>
           </motion.div>
@@ -167,29 +119,124 @@ export default function GlobalNetworkHero() {
           className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4"
         >
           <div className="card bg-card/60 border border-border/60 rounded-[var(--radius-card,1.5rem)] p-6 md:p-8 flex flex-col gap-3">
-            <div className="font-mono text-xs uppercase tracking-widest text-accent">01 / Engineering</div>
-            <h4 className="text-xl font-heading text-foreground">Technical Hubs</h4>
+            <div className="font-mono text-xs uppercase tracking-widest text-accent">01 / Manufacturing</div>
+            <h4 className="text-xl font-heading text-foreground">Own Factories</h4>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Dedicated facilities equipped with advanced telemetry diagnostics, factory-certified technicians, and specialized tooling.
+              Produced in XO state-of-the-art manufacturing facilities under strict ISO 9001:2015 quality standards.
             </p>
           </div>
 
           <div className="card bg-card/60 border border-border/60 rounded-[var(--radius-card,1.5rem)] p-6 md:p-8 flex flex-col gap-3">
-            <div className="font-mono text-xs uppercase tracking-widest text-accent">02 / Experience</div>
-            <h4 className="text-xl font-heading text-foreground">Track Centers</h4>
+            <div className="font-mono text-xs uppercase tracking-widest text-accent">02 / Distribution</div>
+            <h4 className="text-xl font-heading text-foreground">Global Supply</h4>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Private circuit access and driver academy programs designed to unleash full vehicle capability under expert guidance.
+              Direct factory distribution supplying premium TPU paint protection film to certified dealers worldwide.
             </p>
           </div>
 
           <div className="card bg-card/60 border border-border/60 rounded-[var(--radius-card,1.5rem)] p-6 md:p-8 flex flex-col gap-3">
-            <div className="font-mono text-xs uppercase tracking-widest text-accent">03 / Tailored</div>
-            <h4 className="text-xl font-heading text-foreground">Atelier Studios</h4>
+            <div className="font-mono text-xs uppercase tracking-widest text-accent">03 / Support</div>
+            <h4 className="text-xl font-heading text-foreground">Dealer Program</h4>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Personalized commissioning suites offering bespoke paint-to-sample consultations, interior trim selection, and custom detailing.
+              Comprehensive technical training, product warranty support, and marketing assets for official XO partners.
             </p>
           </div>
         </motion.div>
+
+        {/* Contact Section */}
+        <div id="contact" className="mt-8 pt-12 border-t border-border/60">
+          <div className="card bg-card border border-border/80 rounded-[var(--radius-card,1.5rem)] p-8 md:p-12 shadow-lg flex flex-col gap-6 max-w-3xl mx-auto">
+            <div className="flex flex-col gap-3">
+              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent font-semibold">
+                <span className="size-2 rounded-full bg-accent" />
+                Contact XO
+              </div>
+              <h3 className="text-2xl md:text-3xl font-heading text-foreground">Get in touch</h3>
+              <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
+                Dealers, installers and partners: tell us where you are and we'll get back to you.
+              </p>
+            </div>
+
+            <form onSubmit={form.onSubmit} className="flex flex-col gap-4 mt-2">
+              {form.honeypot}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  placeholder="Your Name"
+                  className="w-full h-11 px-4 rounded-full bg-background border border-border text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-accent transition-colors"
+                />
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="Your Email Address"
+                  className="w-full h-11 px-4 rounded-full bg-background border border-border text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-accent transition-colors"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <input
+                  type="text"
+                  name="location"
+                  required
+                  placeholder="City / Country"
+                  className="w-full h-11 px-4 rounded-full bg-background border border-border text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-accent transition-colors"
+                />
+                <select
+                  name="type"
+                  required
+                  defaultValue=""
+                  className="w-full h-11 px-4 rounded-full bg-background border border-border text-foreground text-sm focus:outline-none focus:border-accent transition-colors cursor-pointer"
+                >
+                  <option value="" disabled>Partner Type</option>
+                  <option value="dealer">Dealer</option>
+                  <option value="installer">Installer</option>
+                  <option value="distributor">Distributor</option>
+                  <option value="other">Other Inquiry</option>
+                </select>
+              </div>
+
+              <textarea
+                name="message"
+                required
+                rows={4}
+                placeholder="Tell us about your business and location..."
+                className="w-full p-4 rounded-2xl bg-background border border-border text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-accent transition-colors resize-none"
+              />
+
+              <div className="flex flex-col md:flex-row items-center justify-between gap-4 mt-2">
+                <p className="text-xs font-mono text-muted-foreground">
+                  Email us directly at: <a href="mailto:info@xocar.com" className="text-foreground hover:text-accent font-semibold transition-colors">info@xocar.com</a>
+                </p>
+
+                <button
+                  type="submit"
+                  disabled={form.sending}
+                  className="btn-primary w-full md:w-auto px-8 h-11 rounded-full text-sm font-medium"
+                >
+                  <span className="btn-label">
+                    {form.sending ? "Sending..." : "Submit Inquiry"}
+                  </span>
+                  <div className="btn-arrow" aria-hidden="true" />
+                </button>
+              </div>
+
+              {form.sent && (
+                <p className="text-xs text-emerald-600 font-mono mt-1">
+                  ✓ Thank you. We received your message and will get back to you shortly.
+                </p>
+              )}
+              {form.failed && (
+                <p className="text-xs text-rose-500 font-mono mt-1">
+                  Unable to send request. Please try again or email info@xocar.com directly.
+                </p>
+              )}
+            </form>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -13,7 +13,7 @@ type GlyphWindFieldProps = {
 
 const CONFIG = {
   strength: { scale: 1, base: 0.42, cap: 0.9, rest: 0.03 },
-  surface: { fill: 1, weight: 300, glyphCss: 9 },
+  surface: { fill: 1, weight: PPF, glyphCss: 9 },
   wind: { energy: 1, friction: 0.6, flick: 1.2, lull: 0.4, streak: 0.4, detail: 0.6, edge: 0.75, curl: 0.65, wisp: 0.5, tail: 0.35, sweep: 0.3, morph: 3, revealS: 4 },
   glow: { amount: 1, headroom: 2.4 },
   touch: { stir: 1.7, ripple: 1, slowPxS: 60, fastPxS: 800 },

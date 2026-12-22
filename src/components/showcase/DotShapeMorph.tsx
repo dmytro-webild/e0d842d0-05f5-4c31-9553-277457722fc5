@@ -330,7 +330,7 @@ const SHAPES = {
         segments.push(line([x, base, z1], [x, top, z1], 140));
       }
     });
-    segments.push(line([-1.2, base, 0.2], [1.2, base, 0.2], 300));
+    segments.push(line([-1.2, base, 0.2], [1.2, base, 0.2], PPF));
     const markers: Pt[] = heights.map((height, index) => [(index - 2) * gap, base + height + 0.24, 0.2]);
     for (let index = 0; index < markers.length - 1; index += 1) segments.push(line(markers[index], markers[index + 1], 140));
     markers.forEach(([x, y, z]) => segments.push(curve(70, (t) => [x + Math.cos(t * TAU) * 0.06, y + Math.sin(t * TAU) * 0.06, z])));
@@ -1679,7 +1679,7 @@ const createEngine = (root: HTMLElement, canvas: HTMLCanvasElement, reduce: bool
 
   const preload = (ids: DotShapeId[], count: number) => {
     const useIdle = typeof window.requestIdleCallback === "function";
-    const schedule = useIdle ? (callback: () => void) => window.requestIdleCallback(callback, { timeout: 300 }) : (callback: () => void) => window.setTimeout(callback, 20);
+    const schedule = useIdle ? (callback: () => void) => window.requestIdleCallback(callback, { timeout: PPF }) : (callback: () => void) => window.setTimeout(callback, 20);
     let index = 0;
     let job = 0;
     const step = () => {

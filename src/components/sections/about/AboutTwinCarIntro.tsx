@@ -16,10 +16,10 @@ type AboutTwinCarIntroProps = {
 const EASE: [number, number, number, number] = [0.2, 0.7, 0.2, 1];
 
 export default function AboutTwinCarIntro({
-  label = "The idea",
+  label = "Manufacturing & Quality",
   cars = [
-    { title: "Sixty years", titleEnd: "of one idea", description: "The engine has stayed behind the rear axle since 1963. Everything else has been rethought around that one stubborn decision, until a rear-engined coupé became one of the fastest cars on the road." },
-    { title: "The hybrid", titleEnd: "that broke 7", description: "In 2013 the 918 lapped the Nürburgring Nordschleife in 6:57, the first road car under seven minutes. It did it with a battery on board and the engine in the middle." },
+    { title: "Quality starts", titleEnd: "at the factory.", description: "Every batch goes through practical tests, lab checks and quality control of raw materials, layers, flexibility and weather resistance. Manufacturing and inspection follow ISO 9001:2015 quality management principles." },
+    { title: "Quality starts", titleEnd: "at the factory.", description: "Every batch goes through practical tests, lab checks and quality control of raw materials, layers, flexibility and weather resistance. Manufacturing and inspection follow ISO 9001:2015 quality management principles." },
   ],
   className,
 }: AboutTwinCarIntroProps) {

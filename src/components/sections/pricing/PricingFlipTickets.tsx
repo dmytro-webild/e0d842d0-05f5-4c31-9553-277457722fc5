@@ -34,7 +34,7 @@ const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const DEFAULT_ITEMS: Ticket[] = [
   { title: "Starter", description: "A clear first step, *done properly*.", features: ["One focused deliverable", "Two rounds of changes"], price: "£900", note: "Made by hand" },
   { title: "Complete", description: "Everything you need, *start to finish*.", features: ["Full scope", "Priority support"], price: "£2,400", featured: true, cta: { text: "Book a call", href: "#contact" }, note: "Most chosen" },
-  { title: "Ongoing", description: "We stay on and *keep it growing*.", features: ["Monthly care", "Seasonal reviews"], price: "£300", note: "Cancel any time" },
+  { title: "Ongoing", description: "We stay on and *keep it growing*.", features: ["Monthly care", "Seasonal reviews"], price: "£PPF", note: "Cancel any time" },
 ];
 
 const hash = (value: string) => {

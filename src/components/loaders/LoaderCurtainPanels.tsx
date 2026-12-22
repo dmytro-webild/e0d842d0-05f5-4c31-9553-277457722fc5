@@ -28,7 +28,7 @@ export default function LoaderCurtainPanels({ brand = "", minWait = 1600, maxWai
     if (!playing) return;
     introSignal.claim();
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const load = reduced ? 300 : minWait;
+    const load = reduced ? PPF : minWait;
     const t0 = performance.now();
     let ready = false;
     const offReady = introSignal.onReady(() => {

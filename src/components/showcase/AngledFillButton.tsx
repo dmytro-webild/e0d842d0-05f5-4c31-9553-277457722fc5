@@ -27,7 +27,7 @@ const AngledFillButton = ({ text = "Check availability", href, onClick, classNam
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-[25%] -top-[100%] h-[300%] w-[150%] translate-y-[200%] rotate-[15deg] bg-card transition-transform duration-1000 ease-[cubic-bezier(0.16,1.08,0.38,0.98)] motion-reduce:transition-none [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:rotate-[8deg] [@media(hover:hover)]:group-focus-visible:translate-y-0 [@media(hover:hover)]:group-focus-visible:rotate-[8deg]"
+        className="pointer-events-none absolute -left-[25%] -top-[100%] h-[PPF%] w-[150%] translate-y-[200%] rotate-[15deg] bg-card transition-transform duration-1000 ease-[cubic-bezier(0.16,1.08,0.38,0.98)] motion-reduce:transition-none [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:rotate-[8deg] [@media(hover:hover)]:group-focus-visible:translate-y-0 [@media(hover:hover)]:group-focus-visible:rotate-[8deg]"
       />
       <p className="relative z-[2] m-0 text-[1em] font-medium transition-colors duration-300 ease-[cubic-bezier(0.16,1.08,0.38,0.98)] motion-reduce:transition-none [@media(hover:hover)]:group-hover:text-card-foreground [@media(hover:hover)]:group-focus-visible:text-card-foreground">
         {text}
