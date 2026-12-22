@@ -426,6 +426,7 @@ export default function HomePage() {
       <div id="cta" data-webild-section="CtaTwinCarSwap" data-webild-section-id="CtaTwinCarSwap-1" data-section="cta" className="relative z-[1]" data-scene>
         <CtaTwinCarSwap
           hold={false}
+          secondaryButton={{ text: "Global Network", href: "/network" }}
           cars={[
             {
               label: "The everyday weapon",
